@@ -17,7 +17,7 @@
       height: 100%;
       background: #050505;
       color: #ffffff;
-      font-family: sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       display: flex;
       justify-content: center;
       align-items: center;
@@ -29,7 +29,7 @@
       width: 360px;
       height: 360px;
       border-radius: 50%;
-      background: #0b0b0b;
+      background: radial-gradient(circle at 50% 45%, #121316 0%, #090a0c 78%, #050506 100%);
       overflow: hidden;
       flex-shrink: 0;
     }
@@ -44,33 +44,95 @@
       display: block;
     }
 
-    /* ================= MENU AWAL ================= */
+    /* ================= MENU AWAL MINIMALIS ELEGAN ================= */
     .menu-heading {
       position: absolute;
-      top: 24px;
+      top: 22px;
       left: 50%;
       transform: translateX(-50%);
-      font-size: 12px;
-      font-weight: bold;
-      letter-spacing: 1px;
-      color: #bdbdbd;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: #9ea4b0;
     }
+
     .m-btn {
       position: absolute;
-      border: none;
+      border: 1px solid rgba(255, 255, 255, 0.12);
       border-radius: 999px;
-      padding: 9px 14px;
-      font-size: 12px;
-      font-weight: bold;
-      color: #fff;
+      padding: 10px 14px;
+      font-size: 13.5px;
+      font-weight: 600;
+      letter-spacing: 0.2px;
+      color: #f3f4f6;
+      background: rgba(24, 26, 31, 0.92);
       cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
     }
-    .m-yt { top: 52px; left: 50%; transform: translateX(-50%); background: #c62828; width: 112px; }
-    .m-calc { top: 106px; left: 36px; background: #1565c0; width: 102px; }
-    .m-notes { top: 106px; right: 48px; background: #9e7700; width: 102px; }
-    .m-conv { top: 164px; left: 28px; background: #00695c; width: 104px; }
-    .m-links { top: 222px; left: 54px; background: #5e17a6; width: 102px; }
-    .m-chess { top: 222px; right: 56px; background: #2e7d32; width: 102px; }
+    .m-btn:active {
+      transform: scale(0.97);
+      background: rgba(42, 46, 56, 0.96);
+    }
+    .m-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    /* Jarak lebih renggang, font lebih besar, dan kanan tengah tetap lega */
+    .m-yt {
+      top: 48px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 128px;
+      border-color: rgba(255, 77, 77, 0.35);
+    }
+    .m-yt .m-dot { background: #ff4d4d; }
+
+    .m-calc {
+      top: 104px;
+      left: 28px;
+      width: 112px;
+      border-color: rgba(96, 165, 250, 0.32);
+    }
+    .m-calc .m-dot { background: #60a5fa; }
+
+    .m-notes {
+      top: 104px;
+      right: 46px;
+      width: 112px;
+      border-color: rgba(250, 204, 21, 0.32);
+    }
+    .m-notes .m-dot { background: #facc15; }
+
+    .m-conv {
+      top: 164px;
+      left: 22px;
+      width: 116px;
+      border-color: rgba(45, 212, 191, 0.32);
+    }
+    .m-conv .m-dot { background: #2dd4bf; }
+
+    .m-links {
+      top: 224px;
+      left: 44px;
+      width: 108px;
+      border-color: rgba(192, 132, 252, 0.32);
+    }
+    .m-links .m-dot { background: #c084fc; }
+
+    .m-chess {
+      top: 224px;
+      right: 54px;
+      width: 116px;
+      border-color: rgba(74, 222, 128, 0.32);
+    }
+    .m-chess .m-dot { background: #4ade80; }
 
     /* ================= ELEMEN BERSAMA (ATAS & BAWAH) ================= */
     .top-status {
@@ -78,9 +140,9 @@
       top: 18px;
       left: 50%;
       transform: translateX(-50%);
-      font-size: 12px;
-      font-weight: bold;
-      color: #e0e0e0;
+      font-size: 13px;
+      font-weight: 700;
+      color: #e5e7eb;
       text-align: center;
       white-space: nowrap;
       z-index: 10;
@@ -90,25 +152,25 @@
       bottom: 16px;
       left: 50%;
       transform: translateX(-50%);
-      border: none;
+      border: 1px solid rgba(255, 255, 255, 0.14);
       border-radius: 999px;
-      background: #242424;
-      color: #fff;
-      padding: 6px 16px;
-      font-size: 11px;
-      font-weight: bold;
+      background: #1b1d22;
+      color: #f3f4f6;
+      padding: 7px 18px;
+      font-size: 12px;
+      font-weight: 600;
       cursor: pointer;
       z-index: 10;
     }
     .icon-btn {
       border: none;
       border-radius: 50%;
-      width: 32px;
-      height: 32px;
+      width: 34px;
+      height: 34px;
       display: flex;
       justify-content: center;
       align-items: center;
-      font-size: 15px;
+      font-size: 16px;
       font-weight: bold;
       color: #fff;
       cursor: pointer;
@@ -258,7 +320,7 @@
     .calc-keys button.clr { background: #9f1d1d; }
     .calc-keys button.eq { background: #00c853; color: #000; }
 
-    /* ================= NOTES (IKON DI KIRI & BAWAH, TENGAH LUAS) ================= */
+    /* ================= NOTES ================= */
     .notes-left-icons {
       position: absolute;
       top: 126px;
@@ -369,9 +431,9 @@
     .icon-add {
       background: #fbc02d;
       color: #111;
-      width: 30px;
-      height: 30px;
-      font-size: 17px;
+      width: 32px;
+      height: 32px;
+      font-size: 18px;
     }
 
     /* ================= KONVERTER ================= */
@@ -494,12 +556,12 @@
     .icon-link-add {
       background: #7b1fa2;
       color: #fff;
-      width: 30px;
-      height: 30px;
-      font-size: 17px;
+      width: 32px;
+      height: 32px;
+      font-size: 18px;
     }
 
-    /* ================= CATUR (IKON DI KIRI, PAPAN GEDE DI TENGAH, MENU DI BAWAH) ================= */
+    /* ================= CATUR ================= */
     .chess-left-icons {
       position: absolute;
       top: 136px;
@@ -563,12 +625,12 @@
     <!-- MENU AWAL -->
     <div class="screen active" id="screen-home">
       <div class="menu-heading">MENU</div>
-      <button class="m-btn m-yt" type="button" data-go="screen-yt">YouTube</button>
-      <button class="m-btn m-calc" type="button" data-go="screen-calc">Hitung</button>
-      <button class="m-btn m-notes" type="button" data-go="screen-notes">Notes</button>
-      <button class="m-btn m-conv" type="button" data-go="screen-conv">Konversi</button>
-      <button class="m-btn m-links" type="button" data-go="screen-links">Links</button>
-      <button class="m-btn m-chess" type="button" data-go="screen-chess">Catur Bot</button>
+      <button class="m-btn m-yt" type="button" data-go="screen-yt"><span class="m-dot"></span><span>YouTube</span></button>
+      <button class="m-btn m-calc" type="button" data-go="screen-calc"><span class="m-dot"></span><span>Hitung</span></button>
+      <button class="m-btn m-notes" type="button" data-go="screen-notes"><span class="m-dot"></span><span>Notes</span></button>
+      <button class="m-btn m-conv" type="button" data-go="screen-conv"><span class="m-dot"></span><span>Konversi</span></button>
+      <button class="m-btn m-links" type="button" data-go="screen-links"><span class="m-dot"></span><span>Links</span></button>
+      <button class="m-btn m-chess" type="button" data-go="screen-chess"><span class="m-dot"></span><span>Catur Bot</span></button>
     </div>
 
     <!-- YOUTUBE SEARCH -->
