@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <title>Watch All-in-One</title>
+  <style>
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      padding: 10px 8px;
+      background: #090909;
+      color: #ffffff;
+      font-family: sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+    .app {
+      width: 100%;
+      max-width: 320px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .tabs {
+      display: flex;
+      gap: 3px;
+      background: #181818;
+      padding: 3px;
+      border-radius: 18px;
+    }
+    .tab-btn {
+      flex: 1;
+      border: none;
+      background: transparent;
+      color: #aaa;
+      padding: 6px 3px;
+      border-radius: 15px;
+      font-size: 0.7rem;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: #2e2e2e;
+      color: #fff;
+    }
+    .panel {
+      display: none;
+      background: #131313;
+      padding: 10px;
+      border-radius: 16px;
+    }
+    .panel.active {
+      display: block;
+    }
+
+    /* YouTube Search */
+    .yt-form {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 8px 0;
+    }
+    .yt-form input {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 16px;
+      border: 1px solid #333;
+      background: #202020;
+      color: #fff;
+      text-align: center;
+      font-size: 0.85rem;
+    }
+    .yt-form button {
+      width: 100%;
+      padding: 9px;
+      border: none;
+      border-radius: 16px;
+      background: #ff2b2b;
+      color: #fff;
+      font-weight: bold;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    /* Kalkulator Ilmiah */
+    .calc-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 4px;
+      font-size: 0.7rem;
+      color: #90caf9;
+    }
+    .angle-btn {
+      border: 1px solid #37474f;
+      background: #1e272c;
+      color: #80d8ff;
+      border-radius: 8px;
+      padding: 2px 7px;
+      font-size: 0.68rem;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .calc-screen {
+      background: #000;
+      border-radius: 10px;
+      padding: 8px;
+      margin-bottom: 6px;
+      text-align: right;
+      font-family: monospace;
+    }
+    #calcExpr {
+      font-size: 1rem;
+      color: #ffffff;
+      min-height: 22px;
+      word-break: break-all;
+    }
+    #calcRes {
+      font-size: 0.95rem;
+      color: #00e676;
+      font-weight: bold;
+      margin-top: 3px;
+      min-height: 18px;
+      word-break: break-all;
+    }
+    .calc-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 4px;
+    }
+    .calc-grid button {
+      padding: 8px 2px;
+      border: none;
+      border-radius: 8px;
+      background: #242424;
+      color: #fff;
+      font-size: 0.74rem;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .calc-grid button.fn {
+      background: #1c2833;
+      color: #82b1ff;
+      font-size: 0.68rem;
+    }
+    .calc-grid button.op {
+      background: #2f3b42;
+      color: #80d8ff;
+    }
+    .calc-grid button.clr {
+      background: #9f1d1d;
+      color: #fff;
+    }
+    .calc-grid button.eq {
+      background: #00c853;
+      color: #000;
+    }
+
+    /* Notes Ala Samsung Notes */
+    .sn-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+    .sn-title-lbl {
+      font-size: 0.8rem;
+      font-weight: bold;
+      color: #ffd54f;
+    }
+    .sn-new-btn {
+      border: none;
+      background: #fbc02d;
+      color: #111;
+      border-radius: 10px;
+      padding: 4px 8px;
+      font-size: 0.72rem;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .sn-editor {
+      display: none;
+      flex-direction: column;
+      gap: 6px;
+      background: #1b1b1b;
+      border: 1px solid #333;
+      border-radius: 12px;
+      padding: 8px;
+      margin-bottom: 8px;
+    }
+    .sn-editor.open {
+      display: flex;
+    }
+    .sn-note-title {
+      width: 100%;
+      border: none;
+      border-bottom: 1px solid #333;
+      background: transparent;
+      color: #fff;
+      padding: 4px 2px;
+      font-size: 0.82rem;
+      font-weight: bold;
+    }
+    .sn-note-body {
+      width: 100%;
+      height: 64px;
+      resize: none;
+      border: none;
+      background: transparent;
+      color: #ddd;
+      padding: 4px 2px;
+      font-size: 0.78rem;
+      font-family: sans-serif;
+    }
+    .sn-actions {
+      display: flex;
+      gap: 6px;
+    }
+    .sn-save {
+      flex: 1;
+      border: none;
+      background: #fbc02d;
+      color: #111;
+      border-radius: 8px;
+      padding: 6px;
+      font-size: 0.74rem;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .sn-cancel {
+      border: none;
+      background: #333;
+      color: #fff;
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 0.74rem;
+      cursor: pointer;
+    }
+    .sn-list {
+      max-height: 175px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .sn-card {
+      background: #1c1c1c;
+      border-left: 3px solid #fbc02d;
+      border-radius: 10px;
+      padding: 7px 8px;
+      cursor: pointer;
+    }
+    .sn-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
+    .sn-card-title {
+      font-size: 0.8rem;
+      font-weight: bold;
+      color: #fff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .sn-card-del {
+      border: none;
+      background: #5c1a1a;
+      color: #fff;
+      border-radius: 6px;
+      padding: 2px 6px;
+      font-size: 0.66rem;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .sn-card-preview {
+      font-size: 0.72rem;
+      color: #b0b0b0;
+      margin-top: 3px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .sn-card-date {
+      font-size: 0.64rem;
+      color: #777;
+      margin-top: 3px;
+    }
+    .note-empty {
+      font-size: 0.74rem;
+      color: #888;
+      text-align: center;
+      padding: 12px 0;
+    }
+
+    /* Stopwatch */
+    .sw-time {
+      font-size: 1.7rem;
+      font-family: monospace;
+      text-align: center;
+      margin: 14px 0;
+    }
+    .sw-btns {
+      display: flex;
+      gap: 6px;
+    }
+    .sw-btns button {
+      flex: 1;
+      padding: 9px;
+      border: none;
+      border-radius: 14px;
+      font-weight: bold;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+    #swStart { background: #1f6feb; color: #fff; }
+    #swReset { background: #333; color: #fff; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="yt">YT</button>
+      <button class="tab-btn" data-tab="calc">Hitung</button>
+      <button class="tab-btn" data-tab="notes">Notes</button>
+      <button class="tab-btn" data-tab="sw">Timer</button>
+    </div>
+
+    <!-- Tab 1: YouTube Search -->
+    <div class="panel active" id="yt">
+      <form class="yt-form" id="ytForm">
+        <input id="ytQuery" type="search" placeholder="Cari di YouTube..." required />
+        <button type="submit">Buka Pencarian</button>
+      </form>
+    </div>
+
+    <!-- Tab 2: Kalkulator Ilmiah -->
+    <div class="panel" id="calc">
+      <div class="calc-top">
+        <span>Ilmiah</span>
+        <button class="angle-btn" id="angleBtn" type="button">DEG</button>
+      </div>
+      <div class="calc-screen">
+        <div id="calcExpr">0</div>
+        <div id="calcRes"></div>
+      </div>
+      <div class="calc-grid">
+        <button class="clr" data-act="C">C</button>
+        <button class="op" data-act="DEL">⌫</button>
+        <button class="op" data-val="(">(</button>
+        <button class="op" data-val=")">)</button>
+        <button class="fn" data-act="INV">1/x</button>
+
+        <button class="fn" data-fn="sin(">sin</button>
+        <button class="fn" data-fn="cos(">cos</button>
+        <button class="fn" data-fn="tan(">tan</button>
+        <button class="fn" data-fn="log(">log</button>
+        <button class="fn" data-fn="ln(">ln</button>
+
+        <button class="fn" data-fn="√(">√</button>
+        <button class="fn" data-fn="∛(">∛</button>
+        <button class="fn" data-act="SQR">x²</button>
+        <button class="op" data-val="^">x^y</button>
+        <button class="op" data-val="%">%</button>
+
+        <button data-val="7">7</button>
+        <button data-val="8">8</button>
+        <button data-val="9">9</button>
+        <button class="op" data-val="/">÷</button>
+        <button class="fn" data-val="π">π</button>
+
+        <button data-val="4">4</button>
+        <button data-val="5">5</button>
+        <button data-val="6">6</button>
+        <button class="op" data-val="*">×</button>
+        <button class="fn" data-val="e">e</button>
+
+        <button data-val="1">1</button>
+        <button data-val="2">2</button>
+        <button data-val="3">3</button>
+        <button class="op" data-val="-">−</button>
+        <button class="op" data-act="NEG">±</button>
+
+        <button data-val="0">0</button>
+        <button data-val=".">.</button>
+        <button class="op" data-val="+">+</button>
+        <button class="eq" style="grid-column: span 2;" data-act="EQ">=</button>
+      </div>
+    </div>
+
+    <!-- Tab 3: Notes Ala Samsung Notes -->
+    <div class="panel" id="notes">
+      <div class="sn-header">
+        <span class="sn-title-lbl">Samsung Notes</span>
+        <button class="sn-new-btn" id="snNewBtn" type="button">+ Baru</button>
+      </div>
+
+      <div class="sn-editor" id="snEditor">
+        <input class="sn-note-title" id="snTitle" type="text" placeholder="Judul" />
+        <textarea class="sn-note-body" id="snBody" placeholder="Tulis catatan..."></textarea>
+        <div class="sn-actions">
+          <button class="sn-save" id="snSaveBtn" type="button">Simpan</button>
+          <button class="sn-cancel" id="snCancelBtn" type="button">Batal</button>
+        </div>
+      </div>
+
+      <div class="sn-list" id="snList"></div>
+    </div>
+
+    <!-- Tab 4: Stopwatch -->
+    <div class="panel" id="sw">
+      <div class="sw-time" id="swTime">00:00.0</div>
+      <div class="sw-btns">
+        <button id="swStart" type="button">Mulai</button>
+        <button id="swReset" type="button">Reset</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Navigasi Tab
+    const tabBtns = document.querySelectorAll(".tab-btn");
+    const panels = document.querySelectorAll(".panel");
+    tabBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        tabBtns.forEach((b) => b.classList.remove("active"));
+        panels.forEach((p) => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(btn.dataset.tab).classList.add("active");
+      });
+    });
+
+    // YouTube Search
+    document.getElementById("ytForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const q = document.getElementById("ytQuery").value.trim();
+      if (!q) return;
+      window.location.href = "https://www.youtube.com/results?search_query=" + encodeURIComponent(q);
+    });
+
+    // Kalkulator Ilmiah (Hasil baru muncul saat '=' ditekan)
+    const exprEl = document.getElementById("calcExpr");
+    const resEl = document.getElementById("calcRes");
+    const angleBtn = document.getElementById("angleBtn");
+    let expr = "";
+    let isDeg = true;
+
+    angleBtn.addEventListener("click", () => {
+      isDeg = !isDeg;
+      angleBtn.textContent = isDeg ? "DEG" : "RAD";
+    });
+
+    function toAngle(x) {
+      return isDeg ? (x * Math.PI) / 180 : x;
+    }
+
+    function showExprOnly() {
+      exprEl.textContent = expr || "0";
+      resEl.textContent = "";
+    }
+
+    function evaluateScientific(raw) {
+      if (!raw || !raw.trim()) return 0;
+
+      let jsExpr = raw
+        .replace(/π/g, `(${Math.PI})`)
+        .replace(/\be\b/g, `(${Math.E})`)
+        .replace(/(\d+(?:\.\d+)?)%/g, "($1/100)")
+        .replace(/\^/g, "**")
+        .replace(/√\(/g, "Math.sqrt(")
+        .replace(/∛\(/g, "Math.cbrt(")
+        .replace(/log\(/g, "Math.log10(")
+        .replace(/ln\(/g, "Math.log(")
+        .replace(/sin\(/g, "Math.sin(__ANG__(")
+        .replace(/cos\(/g, "Math.cos(__ANG__(")
+        .replace(/tan\(/g, "Math.tan(__ANG__(");
+
+      jsExpr = jsExpr.replace(/__ANG__\(([^()]+)\)/g, (_, inner) => `__ANG__(${inner}))`);
+
+      const sanitized = jsExpr.replace(/__ANG__/g, "");
+      if (!/^[0-9+\-*/().\sMathsqrtcbrtlog10sincotanE,PI_ANG]+$/.test(sanitized)) {
+        throw new Error("Ekspresi tidak valid");
+      }
+
+      const fn = new Function("__ANG__", `"use strict"; return (${jsExpr});`);
+      const out = fn(toAngle);
+      if (typeof out !== "number" || !Number.isFinite(out)) {
+        throw new Error("Hasil tidak terhingga");
+      }
+      return Math.round(out * 1e10) / 1e10;
+    }
+
+    document.querySelector(".calc-grid").addEventListener("click", (e) => {
+      const btn = e.target.closest("button");
+      if (!btn) return;
+
+      const val = btn.dataset.val;
+      const fn = btn.dataset.fn;
+      const act = btn.dataset.act;
+
+      if (val !== undefined) {
+        expr += val;
+        showExprOnly();
+        return;
+      }
+
+      if (fn !== undefined) {
+        expr += fn;
+        showExprOnly();
+        return;
+      }
+
+      if (act === "C") {
+        expr = "";
+        showExprOnly();
+      } else if (act === "DEL") {
+        expr = expr.slice(0, -1);
+        showExprOnly();
+      } else if (act === "SQR") {
+        const base = expr ? `(${expr})` : "0";
+        expr = `${base}^2`;
+        showExprOnly();
+      } else if (act === "INV") {
+        const base = expr ? `(${expr})` : "1";
+        expr = `1/(${base})`;
+        showExprOnly();
+      } else if (act === "NEG") {
+        if (!expr) {
+          expr = "-";
+        } else if (expr.startsWith("-")) {
+          expr = expr.slice(1);
+        } else {
+          expr = `-(${expr})`;
+        }
+        showExprOnly();
+      } else if (act === "EQ") {
+        try {
+          const result = evaluateScientific(expr || "0");
+          resEl.textContent = "= " + result;
+        } catch {
+          resEl.textContent = "= Error";
+        }
+      }
+    });
+
+    // Notes Ala Samsung Notes (localStorage)
+    const NOTE_KEY = "watch_samsung_notes_v1";
+    const snNewBtn = document.getElementById("snNewBtn");
+    const snEditor = document.getElementById("snEditor");
+    const snTitle = document.getElementById("snTitle");
+    const snBody = document.getElementById("snBody");
+    const snSaveBtn = document.getElementById("snSaveBtn");
+    const snCancelBtn = document.getElementById("snCancelBtn");
+    const snList = document.getElementById("snList");
+    let editingId = null;
+
+    function loadNotes() {
+      try {
+        return JSON.parse(localStorage.getItem(NOTE_KEY) || "[]");
+      } catch {
+        return [];
+      }
+    }
+
+    function saveNotes(list) {
+      localStorage.setItem(NOTE_KEY, JSON.stringify(list));
+    }
+
+    function formatDate(ts) {
+      const d = new Date(ts);
+      const dd = String(d.getDate()).padStart(2, "0");
+      const mm = String(d.getMonth() + 1).padStart(2, "0");
+      const hh = String(d.getHours()).padStart(2, "0");
+      const min = String(d.getMinutes()).padStart(2, "0");
+      return `${dd}/${mm} ${hh}:${min}`;
+    }
+
+    function openEditor(note = null) {
+      editingId = note ? note.id : null;
+      snTitle.value = note ? note.title : "";
+      snBody.value = note ? note.body : "";
+      snEditor.classList.add("open");
+      snTitle.focus();
+    }
+
+    function closeEditor() {
+      editingId = null;
+      snTitle.value = "";
+      snBody.value = "";
+      snEditor.classList.remove("open");
+    }
+
+    function renderNotes() {
+      const notes = loadNotes();
+      if (!notes.length) {
+        snList.innerHTML = '<div class="note-empty">Belum ada catatan. Tekan + Baru.</div>';
+        return;
+      }
+
+      snList.innerHTML = "";
+      notes.forEach((item) => {
+        const card = document.createElement("div");
+        card.className = "sn-card";
+        card.addEventListener("click", () => openEditor(item));
+
+        const top = document.createElement("div");
+        top.className = "sn-card-top";
+
+        const titleEl = document.createElement("div");
+        titleEl.className = "sn-card-title";
+        titleEl.textContent = item.title || "Tanpa judul";
+
+        const delBtn = document.createElement("button");
+        delBtn.className = "sn-card-del";
+        delBtn.type = "button";
+        delBtn.textContent = "Hapus";
+        delBtn.addEventListener("click", (ev) => {
+          ev.stopPropagation();
+          const next = loadNotes().filter((n) => n.id !== item.id);
+          saveNotes(next);
+          if (editingId === item.id) closeEditor();
+          renderNotes();
+        });
+
+        top.appendChild(titleEl);
+        top.appendChild(delBtn);
+
+        const preview = document.createElement("div");
+        preview.className = "sn-card-preview";
+        preview.textContent = item.body || "Tidak ada isi";
+
+        const dateEl = document.createElement("div");
+        dateEl.className = "sn-card-date";
+        dateEl.textContent = formatDate(item.updatedAt || Date.now());
+
+        card.appendChild(top);
+        card.appendChild(preview);
+        card.appendChild(dateEl);
+        snList.appendChild(card);
+      });
+    }
+
+    snNewBtn.addEventListener("click", () => openEditor(null));
+    snCancelBtn.addEventListener("click", closeEditor);
+
+    snSaveBtn.addEventListener("click", () => {
+      const title = snTitle.value.trim();
+      const body = snBody.value.trim();
+      if (!title && !body) return;
+
+      const notes = loadNotes();
+      if (editingId) {
+        const updated = notes.map((n) =>
+          n.id === editingId ? { ...n, title, body, updatedAt: Date.now() } : n
+        );
+        saveNotes(updated);
+      } else {
+        const newNote = {
+          id: "n_" + Date.now(),
+          title: title || body.split("\n")[0].slice(0, 24),
+          body,
+          updatedAt: Date.now()
+        };
+        saveNotes([newNote, ...notes]);
+      }
+
+      closeEditor();
+      renderNotes();
+    });
+
+    renderNotes();
+
+    // Stopwatch
+    let swTimer = null;
+    let swStartAt = 0;
+    let swElapsed = 0;
+    const swTimeEl = document.getElementById("swTime");
+    const swStartBtn = document.getElementById("swStart");
+
+    function renderSw(ms) {
+      const totalDeci = Math.floor(ms / 100);
+      const deci = totalDeci % 10;
+      const totalSec = Math.floor(totalDeci / 10);
+      const sec = totalSec % 60;
+      const min = Math.floor(totalSec / 60);
+      swTimeEl.textContent =
+        String(min).padStart(2, "0") + ":" +
+        String(sec).padStart(2, "0") + "." + deci;
+    }
+
+    swStartBtn.addEventListener("click", () => {
+      if (swTimer) {
+        clearInterval(swTimer);
+        swTimer = null;
+        swElapsed += Date.now() - swStartAt;
+        swStartBtn.textContent = "Lanjut";
+      } else {
+        swStartAt = Date.now();
+        swTimer = setInterval(() => renderSw(swElapsed + (Date.now() - swStartAt)), 100);
+        swStartBtn.textContent = "Jeda";
+      }
+    });
+
+    document.getElementById("swReset").addEventListener("click", () => {
+      clearInterval(swTimer);
+      swTimer = null;
+      swElapsed = 0;
+      swStartBtn.textContent = "Mulai";
+      renderSw(0);
+    });
+  </script>
+</body>
+</html>
