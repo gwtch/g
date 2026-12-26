@@ -5,6 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
   <title>Watch App</title>
   <style>
+    :root {
+      --ui-scale: 1;
+    }
+
     * {
       box-sizing: border-box;
       -webkit-tap-highlight-color: transparent;
@@ -29,7 +33,7 @@
       width: 360px;
       height: 360px;
       border-radius: 50%;
-      background: radial-gradient(circle at 50% 50%, #13151a 0%, #090a0d 80%, #050507 100%);
+      background: radial-gradient(circle at 50% 50%, #151820 0%, #090b0f 80%, #040507 100%);
       overflow: hidden;
       flex-shrink: 0;
     }
@@ -44,80 +48,223 @@
       display: block;
     }
 
-    /* ================= MENU AWAL ================= */
-    .menu-heading {
+    /* ================= TOMBOL IKON KIRI (FONT SIZE SKETSA) ================= */
+    .left-font-btn {
       position: absolute;
-      top: 22px;
-      left: 50%;
-      transform: translateX(-50%);
-      font-size: 16px;
-      font-weight: 700;
-      letter-spacing: 2px;
-      color: #d1d5db;
-    }
-
-    .m-btn {
-      position: absolute;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      border-radius: 16px;
-      padding: 13px 10px;
-      font-size: 15.5px;
-      font-weight: 700;
+      top: 76px;
+      left: 10px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: #1d212b;
       color: #ffffff;
-      background: #1a1d24;
-      cursor: pointer;
+      font-size: calc(15px * var(--ui-scale));
+      font-weight: 800;
       display: flex;
       justify-content: center;
       align-items: center;
-      text-align: center;
+      cursor: pointer;
+      z-index: 25;
     }
-    .m-btn:active {
-      transform: scale(0.97);
-      background: #282d38;
+    .left-font-btn:active {
+      transform: scale(0.94);
+      background: #2c3240;
     }
 
-    .m-yt {
-      top: 60px;
-      left: 62px;
-      width: 108px;
-      background: #2a1518;
-      border-color: rgba(255, 82, 82, 0.45);
+    /* Panel sketsa: Teks / - [size] + / ok */
+    .font-sizer-modal {
+      display: none;
+      position: absolute;
+      top: 66px;
+      left: 52px;
+      width: 184px;
+      background: #14161d;
+      border: 1px solid rgba(255, 90, 90, 0.55);
+      border-radius: 16px;
+      padding: 12px 12px 10px;
+      z-index: 30;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.75);
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
     }
-    .m-calc {
-      top: 60px;
-      left: 180px;
-      width: 108px;
-      background: #142236;
-      border-color: rgba(96, 165, 250, 0.45);
+    .font-sizer-modal.open {
+      display: flex;
     }
-    .m-notes {
-      top: 124px;
-      left: 36px;
-      width: 112px;
-      background: #2b2310;
-      border-color: rgba(250, 204, 21, 0.45);
+    .fs-title {
+      font-size: calc(18px * var(--ui-scale));
+      font-weight: 800;
+      color: #ff6b6b;
+      letter-spacing: 0.5px;
     }
-    .m-conv {
-      top: 124px;
-      left: 158px;
-      width: 112px;
-      background: #112926;
-      border-color: rgba(45, 212, 191, 0.45);
+    .fs-row {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
     }
-    .m-links {
-      top: 188px;
-      left: 44px;
-      width: 110px;
-      background: #231433;
-      border-color: rgba(192, 132, 252, 0.45);
+    .fs-step-btn {
+      width: 44px;
+      height: 40px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: #232733;
+      color: #ffffff;
+      font-size: calc(22px * var(--ui-scale));
+      font-weight: 800;
+      line-height: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      cursor: pointer;
     }
-    .m-chess {
-      top: 188px;
-      left: 164px;
-      width: 114px;
-      background: #132919;
-      border-color: rgba(74, 222, 128, 0.45);
+    .fs-step-btn:active {
+      background: #33394a;
+      transform: scale(0.95);
     }
+    .fs-val {
+      flex: 1;
+      text-align: center;
+      font-size: calc(15px * var(--ui-scale));
+      font-weight: 800;
+      font-family: monospace;
+      color: #f9fafb;
+    }
+    .fs-ok-btn {
+      border: none;
+      border-radius: 999px;
+      background: #22c55e;
+      color: #07130b;
+      padding: 7px 22px;
+      font-size: calc(15px * var(--ui-scale));
+      font-weight: 800;
+      text-transform: lowercase;
+      cursor: pointer;
+    }
+
+    /* ================= MENU UTAMA SCROLL ALA GALAXY WATCH ================= */
+    .menu-heading {
+      position: absolute;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: calc(16px * var(--ui-scale));
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      color: #60a5fa;
+      z-index: 12;
+      pointer-events: none;
+    }
+
+    .watch-scroll {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      overflow-y: auto;
+      overflow-x: hidden;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      padding: 120px 60px 120px 52px; /* kanan disisakan aman untuk menu browser */
+      scroll-behavior: smooth;
+    }
+    .watch-scroll::-webkit-scrollbar {
+      display: none;
+    }
+
+    .watch-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .w-item {
+      width: 100%;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 999px;
+      background: rgba(34, 37, 45, 0.78);
+      color: #c2c8d4;
+      padding: 11px 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      transform-origin: center center;
+      transition: transform 0.14s ease, background 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+    }
+
+    .w-badge {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: calc(14px * var(--ui-scale));
+      font-weight: 800;
+      flex-shrink: 0;
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+    }
+
+    .w-text {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      text-align: left;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .w-title {
+      font-size: calc(16px * var(--ui-scale));
+      font-weight: 800;
+      line-height: 1.15;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      width: 100%;
+    }
+
+    .w-sub {
+      font-size: calc(12px * var(--ui-scale));
+      color: #9ca3af;
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      width: 100%;
+    }
+
+    /* Fokus tengah jauh lebih besar & menonjol */
+    .w-item.is-center {
+      background: rgba(240, 230, 238, 0.98);
+      color: #0f1116;
+      border-color: rgba(255, 255, 255, 0.85);
+      padding: 15px 18px;
+    }
+    .w-item.is-center .w-title {
+      font-size: calc(18.5px * var(--ui-scale));
+    }
+    .w-item.is-center .w-sub {
+      color: #374151;
+      font-size: calc(13.5px * var(--ui-scale));
+      font-weight: 600;
+    }
+    .w-item.is-center .w-badge {
+      width: 38px;
+      height: 38px;
+      font-size: calc(17px * var(--ui-scale));
+      color: #ffffff;
+    }
+
+    .badge-yt { background: #dc2626 !important; }
+    .badge-calc { background: #2563eb !important; }
+    .badge-notes { background: #d97706 !important; }
+    .badge-conv { background: #0d9488 !important; }
+    .badge-links { background: #7e22ce !important; }
+    .badge-chess { background: #16a34a !important; }
 
     /* ================= ELEMEN BERSAMA ================= */
     .top-status {
@@ -125,8 +272,8 @@
       top: 16px;
       left: 50%;
       transform: translateX(-50%);
-      font-size: 16px;
-      font-weight: 700;
+      font-size: calc(16.5px * var(--ui-scale));
+      font-weight: 800;
       color: #f9fafb;
       text-align: center;
       white-space: nowrap;
@@ -134,28 +281,28 @@
     }
     .bottom-menu-btn {
       position: absolute;
-      bottom: 14px;
+      bottom: 12px;
       left: 50%;
       transform: translateX(-50%);
-      border: 1px solid rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.22);
       border-radius: 999px;
-      background: #1f222a;
+      background: #222630;
       color: #ffffff;
-      padding: 8px 24px;
-      font-size: 15px;
-      font-weight: 700;
+      padding: 9px 26px;
+      font-size: calc(16px * var(--ui-scale));
+      font-weight: 800;
       cursor: pointer;
       z-index: 10;
     }
     .icon-btn {
       border: none;
       border-radius: 50%;
-      width: 40px;
-      height: 40px;
+      width: 42px;
+      height: 42px;
       display: flex;
       justify-content: center;
       align-items: center;
-      font-size: 20px;
+      font-size: calc(21px * var(--ui-scale));
       font-weight: bold;
       color: #fff;
       cursor: pointer;
@@ -164,8 +311,8 @@
     /* ================= YOUTUBE ================= */
     .yt-box {
       position: absolute;
-      top: 108px;
-      left: 42px;
+      top: 104px;
+      left: 44px;
       width: 244px;
       display: flex;
       flex-direction: column;
@@ -173,23 +320,23 @@
     }
     .yt-box input {
       width: 100%;
-      padding: 14px 16px;
+      padding: 15px 16px;
       border-radius: 999px;
-      border: 1px solid #444;
-      background: #1b1d22;
+      border: 1px solid #484c56;
+      background: #1b1e26;
       color: #fff;
-      font-size: 16.5px;
+      font-size: calc(17.5px * var(--ui-scale));
       text-align: center;
     }
     .yt-box button {
       width: 100%;
-      padding: 14px;
+      padding: 15px;
       border: none;
       border-radius: 999px;
       background: #e52525;
       color: #fff;
-      font-size: 16.5px;
-      font-weight: 700;
+      font-size: calc(17.5px * var(--ui-scale));
+      font-weight: 800;
       cursor: pointer;
     }
 
@@ -197,17 +344,17 @@
     .calc-display {
       position: absolute;
       top: 40px;
-      left: 42px;
+      left: 44px;
       width: 242px;
       background: #000;
-      border: 1px solid #2d2d2d;
+      border: 1px solid #2f2f2f;
       border-radius: 10px;
       padding: 6px 10px;
       text-align: right;
       font-family: monospace;
     }
     #calcExpr {
-      font-size: 18px;
+      font-size: calc(19px * var(--ui-scale));
       color: #fff;
       min-height: 24px;
       display: flex;
@@ -222,13 +369,13 @@
       flex-direction: column;
       align-items: center;
       line-height: 1.05;
-      font-size: 13px;
+      font-size: calc(14px * var(--ui-scale));
       padding: 0 2px;
     }
     .frac-num { border-bottom: 1px solid #fff; padding-bottom: 1px; min-width: 14px; text-align: center; }
     .frac-den { padding-top: 1px; min-width: 14px; text-align: center; }
     #calcRes {
-      font-size: 17px;
+      font-size: calc(18px * var(--ui-scale));
       color: #00e676;
       font-weight: bold;
       min-height: 20px;
@@ -238,8 +385,8 @@
     .frac-pad {
       display: none;
       position: absolute;
-      top: 104px;
-      left: 42px;
+      top: 102px;
+      left: 44px;
       width: 242px;
       background: #181818;
       border: 1px solid #444;
@@ -254,7 +401,7 @@
       gap: 4px;
       margin-bottom: 5px;
       font-family: monospace;
-      font-size: 13px;
+      font-size: calc(14px * var(--ui-scale));
     }
     .frac-slot {
       flex: 1;
@@ -274,7 +421,7 @@
       border: none;
       border-radius: 5px;
       padding: 5px;
-      font-size: 12px;
+      font-size: calc(13px * var(--ui-scale));
       font-weight: bold;
       cursor: pointer;
     }
@@ -283,21 +430,21 @@
     .fp-no { background: #333; color: #fff; }
     .calc-keys {
       position: absolute;
-      top: 104px;
-      left: 42px;
+      top: 102px;
+      left: 44px;
       width: 242px;
-      height: 206px;
+      height: 204px;
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 4px;
     }
     .calc-keys button {
       border: none;
-      border-radius: 8px;
-      background: #24262c;
+      border-radius: 9px;
+      background: #252830;
       color: #fff;
-      font-size: 15.5px;
-      font-weight: 700;
+      font-size: calc(16.5px * var(--ui-scale));
+      font-weight: 800;
       cursor: pointer;
     }
     .calc-keys button.fn { background: #1c2833; color: #82b1ff; }
@@ -305,14 +452,14 @@
     .calc-keys button.clr { background: #a81c1c; }
     .calc-keys button.eq { background: #00c853; color: #000; }
 
-    /* ================= NOTES (TEKS LEBIH GEDE) ================= */
+    /* ================= NOTES (ISI & TOMBOL BESAR) ================= */
     .notes-left-icons {
       position: absolute;
-      top: 120px;
+      top: 124px;
       left: 10px;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 12px;
       z-index: 10;
     }
     .icon-save { background: #fbc02d; color: #111; }
@@ -321,9 +468,9 @@
     .notes-center {
       position: absolute;
       top: 42px;
-      left: 54px;
-      width: 232px;
-      height: 256px;
+      left: 52px;
+      width: 236px;
+      height: 254px;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
@@ -334,40 +481,41 @@
       flex-direction: column;
       gap: 6px;
       background: #17181d;
-      border: 1px solid #3a3e48;
-      border-radius: 11px;
-      padding: 8px 10px;
+      border: 1px solid #3f4450;
+      border-radius: 12px;
+      padding: 9px 10px;
     }
     .sn-editor.open { display: flex; }
     .sn-title {
       width: 100%;
       border: none;
-      border-bottom: 1px solid #3e424c;
+      border-bottom: 1px solid #434854;
       background: transparent;
       color: #fff;
       padding: 5px 2px;
-      font-size: 16px;
-      font-weight: 700;
+      font-size: calc(17.5px * var(--ui-scale));
+      font-weight: 800;
     }
     .sn-title::placeholder, .sn-body::placeholder {
       color: #9ca3af;
     }
     .sn-body {
       width: 100%;
-      height: 74px;
+      height: 82px;
       resize: none;
       border: none;
       background: transparent;
-      color: #f3f4f6;
+      color: #f9fafb;
       padding: 5px 2px;
-      font-size: 15.5px;
+      font-size: calc(17.5px * var(--ui-scale));
+      line-height: 1.3;
       font-family: inherit;
     }
     .sn-card {
       background: #17181d;
-      border-left: 3px solid #fbc02d;
-      border-radius: 10px;
-      padding: 8px 10px;
+      border-left: 4px solid #fbc02d;
+      border-radius: 11px;
+      padding: 9px 11px;
       cursor: pointer;
     }
     .sn-card-head {
@@ -377,8 +525,8 @@
       gap: 6px;
     }
     .sn-card-t {
-      font-size: 16px;
-      font-weight: 700;
+      font-size: calc(17.5px * var(--ui-scale));
+      font-weight: 800;
       color: #ffffff;
       white-space: nowrap;
       overflow: hidden;
@@ -386,31 +534,32 @@
     }
     .sn-del {
       border: none;
-      background: #781d1d;
+      background: #821d1d;
       color: #fff;
-      border-radius: 6px;
-      padding: 4px 10px;
-      font-size: 13px;
-      font-weight: 700;
+      border-radius: 7px;
+      padding: 5px 11px;
+      font-size: calc(14px * var(--ui-scale));
+      font-weight: 800;
       cursor: pointer;
     }
     .sn-card-p {
-      font-size: 14.5px;
-      color: #cbd5e1;
-      margin-top: 3px;
+      font-size: calc(16.5px * var(--ui-scale));
+      color: #e2e8f0;
+      margin-top: 4px;
+      line-height: 1.28;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
     .sn-empty {
-      font-size: 15.5px;
+      font-size: calc(16.5px * var(--ui-scale));
       color: #9ca3af;
       text-align: center;
       padding: 32px 0;
     }
     .notes-bottom-bar {
       position: absolute;
-      bottom: 14px;
+      bottom: 12px;
       left: 50%;
       transform: translateX(-50%);
       display: flex;
@@ -421,16 +570,16 @@
     .icon-add {
       background: #fbc02d;
       color: #111;
-      width: 38px;
-      height: 38px;
-      font-size: 22px;
+      width: 40px;
+      height: 40px;
+      font-size: calc(23px * var(--ui-scale));
     }
 
     /* ================= KONVERTER ================= */
     .conv-panel {
       position: absolute;
       top: 64px;
-      left: 42px;
+      left: 44px;
       width: 242px;
       display: flex;
       flex-direction: column;
@@ -441,22 +590,22 @@
       flex: 1;
       border: none;
       border-radius: 999px;
-      padding: 8px 4px;
-      font-size: 14.5px;
-      font-weight: 700;
-      background: #22252c;
+      padding: 9px 4px;
+      font-size: calc(15.5px * var(--ui-scale));
+      font-weight: 800;
+      background: #232730;
       color: #cbd5e1;
       cursor: pointer;
     }
     .conv-cat.active { background: #00897b; color: #fff; }
     .conv-row { display: flex; gap: 6px; }
     .conv-panel input, .conv-panel select {
-      border: 1px solid #3c3f48;
-      background: #191b20;
+      border: 1px solid #40444e;
+      background: #191c22;
       color: #fff;
       border-radius: 10px;
-      padding: 9px;
-      font-size: 15.5px;
+      padding: 10px;
+      font-size: calc(16.5px * var(--ui-scale));
       font-weight: 700;
     }
     .conv-panel input { width: 100%; text-align: center; }
@@ -465,11 +614,11 @@
       background: #000;
       border: 1px solid #2d2d2d;
       border-radius: 11px;
-      padding: 11px;
+      padding: 12px;
       text-align: center;
       color: #4db6ac;
       font-family: monospace;
-      font-size: 18px;
+      font-size: calc(19px * var(--ui-scale));
       font-weight: bold;
       word-break: break-all;
     }
@@ -478,9 +627,9 @@
     .links-center {
       position: absolute;
       top: 42px;
-      left: 46px;
+      left: 48px;
       width: 236px;
-      height: 256px;
+      height: 254px;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
@@ -491,19 +640,19 @@
       flex-direction: column;
       gap: 6px;
       background: #17181d;
-      border: 1px solid #3a3e48;
+      border: 1px solid #3f4450;
       border-radius: 11px;
       padding: 8px;
     }
     .ql-form.open { display: flex; }
     .ql-form input {
       width: 100%;
-      border: 1px solid #3c3f48;
+      border: 1px solid #40444e;
       background: #101114;
       color: #fff;
       border-radius: 8px;
-      padding: 7px 9px;
-      font-size: 15px;
+      padding: 8px 9px;
+      font-size: calc(16px * var(--ui-scale));
     }
     .ql-btns { display: flex; gap: 6px; }
     .ql-save {
@@ -512,9 +661,9 @@
       background: #7b1fa2;
       color: #fff;
       border-radius: 8px;
-      padding: 7px;
-      font-size: 14.5px;
-      font-weight: 700;
+      padding: 8px;
+      font-size: calc(15.5px * var(--ui-scale));
+      font-weight: 800;
       cursor: pointer;
     }
     .ql-cancel {
@@ -522,8 +671,8 @@
       background: #333;
       color: #fff;
       border-radius: 8px;
-      padding: 7px 11px;
-      font-size: 14.5px;
+      padding: 8px 12px;
+      font-size: calc(15.5px * var(--ui-scale));
       cursor: pointer;
     }
     .ql-item {
@@ -538,8 +687,8 @@
       flex: 1;
       color: #e2b5fa;
       text-decoration: none;
-      font-size: 15.5px;
-      font-weight: 700;
+      font-size: calc(16.5px * var(--ui-scale));
+      font-weight: 800;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -547,15 +696,15 @@
     .icon-link-add {
       background: #7b1fa2;
       color: #fff;
-      width: 38px;
-      height: 38px;
-      font-size: 22px;
+      width: 40px;
+      height: 40px;
+      font-size: calc(23px * var(--ui-scale));
     }
 
     /* ================= CATUR ================= */
     .chess-left-icons {
       position: absolute;
-      top: 132px;
+      top: 136px;
       left: 10px;
       display: flex;
       flex-direction: column;
@@ -613,15 +762,74 @@
 </head>
 <body>
   <div class="dial">
-    <!-- MENU AWAL -->
+    <!-- IKON PENGATUR UKURAN TEKS DI KIRI -->
+    <button class="left-font-btn" id="openFontSizer" type="button" title="Ukuran Teks">A</button>
+
+    <!-- PANEL SKETSA: Teks / - [size] + / ok -->
+    <div class="font-sizer-modal" id="fontSizerModal">
+      <div class="fs-title">Teks</div>
+      <div class="fs-row">
+        <button class="fs-step-btn" id="fsMinus" type="button" aria-label="Perkecil">−</button>
+        <div class="fs-val" id="fsValue">100%</div>
+        <button class="fs-step-btn" id="fsPlus" type="button" aria-label="Perbesar">+</button>
+      </div>
+      <button class="fs-ok-btn" id="fsOk" type="button">ok</button>
+    </div>
+
+    <!-- MENU UTAMA SCROLL ALA GALAXY WATCH -->
     <div class="screen active" id="screen-home">
-      <div class="menu-heading">MENU</div>
-      <button class="m-btn m-yt" type="button" data-go="screen-yt">YouTube</button>
-      <button class="m-btn m-calc" type="button" data-go="screen-calc">Hitung</button>
-      <button class="m-btn m-notes" type="button" data-go="screen-notes">Notes</button>
-      <button class="m-btn m-conv" type="button" data-go="screen-conv">Konversi</button>
-      <button class="m-btn m-links" type="button" data-go="screen-links">Links</button>
-      <button class="m-btn m-chess" type="button" data-go="screen-chess">Catur Bot</button>
+      <div class="menu-heading">Menu Utama</div>
+      <div class="watch-scroll" id="watchScroll">
+        <div class="watch-list">
+          <button class="w-item" type="button" data-go="screen-yt">
+            <span class="w-badge badge-yt">▶</span>
+            <span class="w-text">
+              <span class="w-title">YouTube</span>
+              <span class="w-sub">Cari video cepat</span>
+            </span>
+          </button>
+
+          <button class="w-item" type="button" data-go="screen-calc">
+            <span class="w-badge badge-calc">±</span>
+            <span class="w-text">
+              <span class="w-title">Hitung</span>
+              <span class="w-sub">Kalkulator &amp; pecahan</span>
+            </span>
+          </button>
+
+          <button class="w-item" type="button" data-go="screen-notes">
+            <span class="w-badge badge-notes">✎</span>
+            <span class="w-text">
+              <span class="w-title">Notes</span>
+              <span class="w-sub">Catatan singkat</span>
+            </span>
+          </button>
+
+          <button class="w-item" type="button" data-go="screen-conv">
+            <span class="w-badge badge-conv">⇄</span>
+            <span class="w-text">
+              <span class="w-title">Konversi</span>
+              <span class="w-sub">Panjang, berat, suhu</span>
+            </span>
+          </button>
+
+          <button class="w-item" type="button" data-go="screen-links">
+            <span class="w-badge badge-links">⌘</span>
+            <span class="w-text">
+              <span class="w-title">Links</span>
+              <span class="w-sub">Pintasan situs</span>
+            </span>
+          </button>
+
+          <button class="w-item" type="button" data-go="screen-chess">
+            <span class="w-badge badge-chess">♔</span>
+            <span class="w-text">
+              <span class="w-title">Catur Bot</span>
+              <span class="w-sub">Main catur vs bot</span>
+            </span>
+          </button>
+        </div>
+      </div>
     </div>
 
     <!-- YOUTUBE SEARCH -->
@@ -759,9 +967,39 @@
   </div>
 
   <script>
+    // Pengatur Ukuran Teks (Sketsa: Teks / - [size] + / ok)
+    const FONT_KEY = "watch_ui_text_scale_v1";
+    const openFontSizer = document.getElementById("openFontSizer");
+    const fontSizerModal = document.getElementById("fontSizerModal");
+    const fsMinus = document.getElementById("fsMinus");
+    const fsPlus = document.getElementById("fsPlus");
+    const fsValue = document.getElementById("fsValue");
+    const fsOk = document.getElementById("fsOk");
+
+    let textScale = (() => {
+      const saved = parseFloat(localStorage.getItem(FONT_KEY));
+      return Number.isFinite(saved) && saved >= 0.85 && saved <= 1.45 ? saved : 1.05;
+    })();
+
+    function applyTextScale(val) {
+      textScale = Math.min(1.45, Math.max(0.85, Math.round(val * 100) / 100));
+      document.documentElement.style.setProperty("--ui-scale", textScale);
+      fsValue.textContent = Math.round(textScale * 100) + "%";
+      localStorage.setItem(FONT_KEY, String(textScale));
+    }
+    applyTextScale(textScale);
+
+    openFontSizer.addEventListener("click", () => {
+      fontSizerModal.classList.toggle("open");
+    });
+    fsMinus.addEventListener("click", () => applyTextScale(textScale - 0.05));
+    fsPlus.addEventListener("click", () => applyTextScale(textScale + 0.05));
+    fsOk.addEventListener("click", () => fontSizerModal.classList.remove("open"));
+
     // Navigasi
     const screens = document.querySelectorAll(".screen");
     function goScreen(id) {
+      fontSizerModal.classList.remove("open");
       screens.forEach((s) => s.classList.remove("active"));
       const target = document.getElementById(id);
       if (target) target.classList.add("active");
@@ -769,6 +1007,48 @@
     document.querySelectorAll("[data-go]").forEach((el) => {
       el.addEventListener("click", () => goScreen(el.dataset.go));
     });
+
+    // Efek Scroll ala Galaxy Watch: item di tengah membesar lebih kuat
+    const watchScroll = document.getElementById("watchScroll");
+    const watchItems = Array.from(document.querySelectorAll(".w-item"));
+
+    function updateWatchFocus() {
+      if (!watchScroll || !watchItems.length) return;
+      const boxRect = watchScroll.getBoundingClientRect();
+      const midY = boxRect.top + boxRect.height / 2;
+
+      let closest = null;
+      let minDist = Infinity;
+
+      watchItems.forEach((item) => {
+        const r = item.getBoundingClientRect();
+        const itemMid = r.top + r.height / 2;
+        const dist = Math.abs(midY - itemMid);
+        if (dist < minDist) {
+          minDist = dist;
+          closest = item;
+        }
+        const norm = Math.min(dist / 115, 1);
+        const scale = 1.18 - norm * 0.28;
+        const opacity = 1 - norm * 0.45;
+        item.style.transform = `scale(${scale.toFixed(3)})`;
+        item.style.opacity = opacity.toFixed(3);
+        item.classList.remove("is-center");
+      });
+
+      if (closest) {
+        closest.classList.add("is-center");
+        closest.style.transform = "scale(1.22)";
+        closest.style.opacity = "1";
+      }
+    }
+
+    watchScroll.addEventListener("scroll", updateWatchFocus, { passive: true });
+    window.addEventListener("resize", updateWatchFocus);
+    setTimeout(() => {
+      watchScroll.scrollTop = 26;
+      updateWatchFocus();
+    }, 30);
 
     // YouTube Search
     document.getElementById("ytForm").addEventListener("submit", (e) => {
