@@ -6,170 +6,128 @@
   <title>Watch App</title>
   <style>
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-    html, body {
+    body {
       margin: 0;
-      padding: 0;
-      width: 100%;
-      height: 100%;
-      background: #070707;
+      padding: 16px 12px;
+      background: #080808;
       color: #ffffff;
       font-family: sans-serif;
-      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
     }
-
+    .app {
+      width: 100%;
+      max-width: 244px;
+    }
     .screen {
       display: none;
-      position: relative;
-      width: 100vw;
-      height: 100vh;
-      padding: 16px 34px 16px 16px; /* kanan disisakan aman untuk menu browser */
+      background: #121212;
+      border-radius: 16px;
+      padding: 10px;
     }
     .screen.active {
       display: block;
     }
 
-    /* Menu Utama: tersebar memanfaatkan seluruh area bulat */
-    .home-label {
-      position: absolute;
-      top: 12px;
-      left: 50%;
-      transform: translateX(-50%);
-      font-size: 0.72rem;
+    /* Menu Utama */
+    .home-title {
+      text-align: center;
+      font-size: 0.85rem;
       font-weight: bold;
-      letter-spacing: 1px;
-      color: #bdbdbd;
+      color: #ddd;
+      margin-bottom: 8px;
     }
-    .home-btn {
-      position: absolute;
+    .home-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .menu-card {
+      width: 100%;
       border: none;
-      border-radius: 999px;
-      padding: 9px 14px;
-      font-size: 0.76rem;
+      border-radius: 12px;
+      padding: 9px 12px;
+      font-size: 0.8rem;
       font-weight: bold;
       color: #fff;
       cursor: pointer;
-      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.5);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
     }
-    .btn-yt {
-      top: 34px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: #c62828;
-      padding: 8px 18px;
-    }
-    .btn-calc {
-      top: 96px;
-      left: 14px;
-      background: #1565c0;
-    }
-    .btn-notes {
-      top: 96px;
-      left: 118px;
-      background: #9e7700;
-    }
-    .btn-conv {
-      top: 158px;
-      left: 14px;
-      background: #00695c;
-    }
-    .btn-links {
-      top: 158px;
-      left: 112px;
-      background: #5e17a6;
-    }
-    .btn-chess {
-      bottom: 24px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: #2e7d32;
-      padding: 8px 18px;
-    }
+    .menu-yt { background: #b71c1c; }
+    .menu-calc { background: #1565c0; }
+    .menu-notes { background: #8d6e00; }
+    .menu-conv { background: #00695c; }
+    .menu-links { background: #4a148c; }
+    .menu-chess { background: #2e7d32; }
 
-    /* Tombol Kembali Konsisten di Kiri Atas */
+    /* Bar Atas Tiap Halaman Fitur */
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+      gap: 6px;
+    }
     .back-btn {
-      position: absolute;
-      top: 16px;
-      left: 16px;
       border: none;
-      background: #242424;
+      background: #2a2a2a;
       color: #fff;
-      border-radius: 999px;
-      padding: 5px 10px;
-      font-size: 0.7rem;
+      border-radius: 8px;
+      padding: 4px 8px;
+      font-size: 0.68rem;
       font-weight: bold;
       cursor: pointer;
-      z-index: 5;
     }
-    .title-top {
-      position: absolute;
-      top: 18px;
-      left: 50%;
-      transform: translateX(-50%);
+    .page-lbl {
       font-size: 0.74rem;
       font-weight: bold;
       color: #ccc;
     }
 
-    /* YouTube Search */
-    .yt-center {
-      width: 100%;
-      height: 100%;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      padding-right: 12px;
-    }
+    /* YT Search */
     .yt-form {
-      width: 100%;
-      max-width: 240px;
       display: flex;
       flex-direction: column;
-      gap: 9px;
+      gap: 8px;
+      padding: 12px 0 6px;
     }
     .yt-form input {
       width: 100%;
-      padding: 10px 14px;
-      border-radius: 999px;
-      border: 1px solid #383838;
-      background: #1c1c1c;
+      padding: 10px;
+      border-radius: 12px;
+      border: 1px solid #333;
+      background: #202020;
       color: #fff;
       text-align: center;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
     }
     .yt-form button {
       width: 100%;
       padding: 10px;
       border: none;
-      border-radius: 999px;
+      border-radius: 12px;
       background: #ff2b2b;
       color: #fff;
       font-weight: bold;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       cursor: pointer;
     }
 
-    /* Kalkulator Besar & Lega */
-    .calc-area {
-      position: absolute;
-      top: 46px;
-      left: 14px;
-      right: 34px;
-      bottom: 14px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 5px;
-    }
+    /* Kalkulator */
     .calc-screen {
       background: #000;
-      border: 1px solid #262626;
-      border-radius: 12px;
-      padding: 6px 10px;
+      border-radius: 8px;
+      padding: 7px 8px;
+      margin-bottom: 6px;
       text-align: right;
       font-family: monospace;
     }
     #calcExpr {
-      font-size: 0.95rem;
+      font-size: 0.9rem;
       color: #fff;
       min-height: 22px;
       word-break: break-all;
@@ -185,7 +143,7 @@
       align-items: center;
       vertical-align: middle;
       line-height: 1.05;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       padding: 0 2px;
     }
     .frac-num {
@@ -200,7 +158,7 @@
       text-align: center;
     }
     #calcRes {
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       color: #00e676;
       font-weight: bold;
       min-height: 18px;
@@ -209,26 +167,27 @@
     }
     .frac-pad {
       display: none;
-      background: #181818;
+      background: #191919;
       border: 1px solid #383838;
-      border-radius: 10px;
+      border-radius: 8px;
       padding: 5px;
+      margin-bottom: 6px;
     }
     .frac-pad.open { display: block; }
     .frac-slots {
       display: flex;
       align-items: center;
-      gap: 5px;
-      margin-bottom: 4px;
+      gap: 4px;
+      margin-bottom: 5px;
       font-family: monospace;
       font-size: 0.76rem;
     }
     .frac-slot {
       flex: 1;
-      background: #0c0c0c;
+      background: #0d0d0d;
       border: 1px solid #333;
       border-radius: 6px;
-      padding: 4px 6px;
+      padding: 4px 5px;
       min-height: 22px;
       text-align: center;
       color: #ccc;
@@ -246,26 +205,25 @@
       border: none;
       border-radius: 6px;
       padding: 4px;
-      font-size: 0.7rem;
+      font-size: 0.68rem;
       font-weight: bold;
       cursor: pointer;
     }
     .fp-ok { background: #00c853; color: #000; }
     .fp-sw { background: #283542; color: #82b1ff; }
     .fp-no { background: #333; color: #fff; }
-
     .calc-grid {
-      flex: 1;
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 4px;
     }
     .calc-grid button {
+      padding: 8px 2px;
       border: none;
-      border-radius: 9px;
-      background: #232323;
+      border-radius: 7px;
+      background: #242424;
       color: #fff;
-      font-size: 0.82rem;
+      font-size: 0.76rem;
       font-weight: bold;
       cursor: pointer;
     }
@@ -274,26 +232,25 @@
     .calc-grid button.clr { background: #9f1d1d; }
     .calc-grid button.eq { background: #00c853; color: #000; }
 
-    /* Notes: daftar di tengah, tombol + Baru di bawah */
-    .notes-body {
-      position: absolute;
-      top: 48px;
-      left: 16px;
-      right: 36px;
-      bottom: 48px;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
+    /* Notes */
+    .sn-new {
+      border: none;
+      background: #fbc02d;
+      color: #111;
+      border-radius: 8px;
+      padding: 4px 8px;
+      font-size: 0.7rem;
+      font-weight: bold;
+      cursor: pointer;
     }
     .sn-editor {
       display: none;
       flex-direction: column;
       gap: 5px;
-      background: #191919;
-      border: 1px solid #333;
-      border-radius: 12px;
+      background: #1a1a1a;
+      border-radius: 10px;
       padding: 7px;
+      margin-bottom: 7px;
     }
     .sn-editor.open { display: flex; }
     .sn-title {
@@ -317,15 +274,15 @@
       font-size: 0.74rem;
       font-family: sans-serif;
     }
-    .sn-btns { display: flex; gap: 5px; }
+    .sn-btns { display: flex; gap: 4px; }
     .sn-save {
       flex: 1;
       border: none;
       background: #fbc02d;
       color: #111;
-      border-radius: 8px;
+      border-radius: 6px;
       padding: 5px;
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       font-weight: bold;
       cursor: pointer;
     }
@@ -333,26 +290,33 @@
       border: none;
       background: #333;
       color: #fff;
-      border-radius: 8px;
-      padding: 5px 9px;
-      font-size: 0.72rem;
+      border-radius: 6px;
+      padding: 5px 8px;
+      font-size: 0.7rem;
       cursor: pointer;
     }
+    .sn-list {
+      max-height: 135px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
     .sn-card {
-      background: #181818;
+      background: #1b1b1b;
       border-left: 3px solid #fbc02d;
-      border-radius: 10px;
-      padding: 6px 9px;
+      border-radius: 8px;
+      padding: 6px 8px;
       cursor: pointer;
     }
     .sn-card-head {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 6px;
+      gap: 4px;
     }
     .sn-card-t {
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: bold;
       white-space: nowrap;
       overflow: hidden;
@@ -360,9 +324,9 @@
     }
     .sn-del {
       border: none;
-      background: #611c1c;
+      background: #5c1a1a;
       color: #fff;
-      border-radius: 6px;
+      border-radius: 5px;
       padding: 2px 6px;
       font-size: 0.64rem;
       cursor: pointer;
@@ -376,67 +340,42 @@
       text-overflow: ellipsis;
     }
     .sn-empty {
-      font-size: 0.76rem;
+      font-size: 0.72rem;
       color: #888;
       text-align: center;
-      padding: 18px 0;
-    }
-    .bottom-fab {
-      position: absolute;
-      bottom: 14px;
-      left: 50%;
-      transform: translateX(-50%);
-      border: none;
-      background: #fbc02d;
-      color: #111;
-      border-radius: 999px;
-      padding: 6px 16px;
-      font-size: 0.74rem;
-      font-weight: bold;
-      cursor: pointer;
+      padding: 12px 0;
     }
 
     /* Konverter */
-    .conv-area {
-      position: absolute;
-      top: 52px;
-      left: 16px;
-      right: 36px;
-      bottom: 22px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      gap: 8px;
-    }
-    .conv-cats { display: flex; gap: 5px; }
+    .conv-cats { display: flex; gap: 4px; margin-bottom: 7px; }
     .conv-cat {
       flex: 1;
       border: none;
-      border-radius: 999px;
-      padding: 6px 4px;
-      font-size: 0.72rem;
+      border-radius: 8px;
+      padding: 5px 2px;
+      font-size: 0.68rem;
       font-weight: bold;
       background: #222;
       color: #aaa;
       cursor: pointer;
     }
     .conv-cat.active { background: #00897b; color: #fff; }
-    .conv-row { display: flex; gap: 6px; }
-    .conv-area input, .conv-area select {
+    .conv-box { display: flex; flex-direction: column; gap: 6px; }
+    .conv-row { display: flex; gap: 5px; }
+    .conv-box input, .conv-box select {
       border: 1px solid #333;
-      background: #1b1b1b;
+      background: #1d1d1d;
       color: #fff;
-      border-radius: 10px;
-      padding: 8px;
-      font-size: 0.8rem;
+      border-radius: 8px;
+      padding: 7px;
+      font-size: 0.78rem;
     }
-    .conv-area input { width: 100%; text-align: center; }
+    .conv-box input { width: 100%; }
     .conv-row select { flex: 1; }
     .conv-out {
       background: #000;
-      border: 1px solid #262626;
-      border-radius: 12px;
-      padding: 9px;
+      border-radius: 8px;
+      padding: 8px;
       text-align: center;
       color: #4db6ac;
       font-family: monospace;
@@ -446,87 +385,88 @@
     }
 
     /* Quick Links */
-    .links-body {
-      position: absolute;
-      top: 48px;
-      left: 16px;
-      right: 36px;
-      bottom: 48px;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
+    .ql-add-btn {
+      border: none;
+      background: #7b1fa2;
+      color: #fff;
+      border-radius: 8px;
+      padding: 4px 8px;
+      font-size: 0.7rem;
+      font-weight: bold;
+      cursor: pointer;
     }
     .ql-form {
       display: none;
       flex-direction: column;
       gap: 5px;
-      background: #191919;
-      border: 1px solid #333;
-      border-radius: 12px;
+      background: #1a1a1a;
+      border-radius: 10px;
       padding: 7px;
+      margin-bottom: 7px;
     }
     .ql-form.open { display: flex; }
     .ql-form input {
       width: 100%;
       border: 1px solid #333;
-      background: #111;
+      background: #121212;
       color: #fff;
-      border-radius: 8px;
-      padding: 5px 7px;
+      border-radius: 6px;
+      padding: 5px 6px;
       font-size: 0.74rem;
+    }
+    .ql-list {
+      max-height: 140px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
     }
     .ql-item {
       display: flex;
       align-items: center;
-      gap: 6px;
-      background: #181818;
-      border-radius: 999px;
-      padding: 6px 10px 6px 12px;
+      gap: 5px;
+      background: #1c1c1c;
+      border-radius: 9px;
+      padding: 6px 8px;
     }
     .ql-link {
       flex: 1;
       color: #ce93d8;
       text-decoration: none;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: bold;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
-    .fab-purple { background: #7b1fa2; color: #fff; }
 
-    /* Catur Papan Besar di Tengah-Kiri, Tombol di Bawah */
+    /* Catur */
     #chessStatus {
-      position: absolute;
-      top: 42px;
-      left: 16px;
-      right: 36px;
       font-size: 0.68rem;
       text-align: center;
       color: #a5d6a7;
+      margin-bottom: 5px;
       font-weight: bold;
+      min-height: 15px;
     }
     .chess-board {
-      position: absolute;
-      top: 60px;
-      left: 20px;
       display: grid;
       grid-template-columns: repeat(8, 1fr);
-      width: 248px;
-      height: 248px;
-      border: 1px solid #484848;
-      border-radius: 6px;
+      width: 224px;
+      height: 224px;
+      margin: 0 auto;
+      border: 1px solid #444;
+      border-radius: 4px;
       overflow: hidden;
       user-select: none;
     }
     .sq {
-      width: 31px;
-      height: 31px;
+      width: 28px;
+      height: 28px;
       display: flex;
       justify-content: center;
       align-items: center;
-      font-size: 21px;
+      font-size: 19px;
       line-height: 1;
       cursor: pointer;
       position: relative;
@@ -541,66 +481,69 @@
       width: 8px;
       height: 8px;
       border-radius: 50%;
-      background: rgba(0, 200, 83, 0.85);
+      background: rgba(0, 200, 83, 0.8);
       position: absolute;
     }
     .sq.cap::after {
       content: "";
-      width: 26px;
-      height: 26px;
+      width: 24px;
+      height: 24px;
       border-radius: 50%;
       border: 2px solid rgba(255, 82, 82, 0.9);
       position: absolute;
     }
-    .chess-bottom {
-      position: absolute;
-      bottom: 12px;
-      left: 24px;
+    .chess-ctrl {
       display: flex;
-      gap: 8px;
+      gap: 5px;
+      margin-top: 6px;
     }
-    .chess-bottom button {
+    .chess-ctrl button {
+      flex: 1;
       border: none;
-      border-radius: 999px;
-      padding: 5px 14px;
-      font-size: 0.7rem;
+      border-radius: 8px;
+      padding: 5px;
+      font-size: 0.68rem;
       font-weight: bold;
-      background: #282828;
+      background: #2b2b2b;
       color: #fff;
       cursor: pointer;
     }
-    .chess-bottom button.reset { background: #2e7d32; }
+    .chess-ctrl button.reset { background: #2e7d32; }
   </style>
 </head>
 <body>
-  <!-- Menu Utama -->
-  <div class="screen active" id="screen-home">
-    <div class="home-label">MENU</div>
-    <button class="home-btn btn-yt" type="button" data-go="screen-yt">YouTube</button>
-    <button class="home-btn btn-calc" type="button" data-go="screen-calc">Hitung</button>
-    <button class="home-btn btn-notes" type="button" data-go="screen-notes">Notes</button>
-    <button class="home-btn btn-conv" type="button" data-go="screen-conv">Konversi</button>
-    <button class="home-btn btn-links" type="button" data-go="screen-links">Links</button>
-    <button class="home-btn btn-chess" type="button" data-go="screen-chess">Catur Bot</button>
-  </div>
+  <div class="app">
+    <!-- Halaman Menu Awal -->
+    <div class="screen active" id="screen-home">
+      <div class="home-title">Menu</div>
+      <div class="home-grid">
+        <button class="menu-card menu-yt" type="button" data-go="screen-yt"><span>YouTube</span><span>›</span></button>
+        <button class="menu-card menu-calc" type="button" data-go="screen-calc"><span>Kalkulator</span><span>›</span></button>
+        <button class="menu-card menu-notes" type="button" data-go="screen-notes"><span>Notes</span><span>›</span></button>
+        <button class="menu-card menu-conv" type="button" data-go="screen-conv"><span>Konverter</span><span>›</span></button>
+        <button class="menu-card menu-links" type="button" data-go="screen-links"><span>Quick Links</span><span>›</span></button>
+        <button class="menu-card menu-chess" type="button" data-go="screen-chess"><span>Catur (vs Bot)</span><span>›</span></button>
+      </div>
+    </div>
 
-  <!-- YT Search -->
-  <div class="screen" id="screen-yt">
-    <button class="back-btn" type="button" data-go="screen-home">‹ Menu</button>
-    <div class="title-top">YouTube</div>
-    <div class="yt-center">
+    <!-- YT Search -->
+    <div class="screen" id="screen-yt">
+      <div class="top-bar">
+        <button class="back-btn" type="button" data-go="screen-home">‹ Menu</button>
+        <span class="page-lbl">YouTube</span>
+      </div>
       <form class="yt-form" id="ytForm">
         <input id="ytQuery" type="search" placeholder="Cari YouTube..." required />
         <button type="submit">Cari</button>
       </form>
     </div>
-  </div>
 
-  <!-- Kalkulator -->
-  <div class="screen" id="screen-calc">
-    <button class="back-btn" type="button" data-go="screen-home">‹ Menu</button>
-    <div class="title-top">Hitung</div>
-    <div class="calc-area">
+    <!-- Kalkulator -->
+    <div class="screen" id="screen-calc">
+      <div class="top-bar">
+        <button class="back-btn" type="button" data-go="screen-home">‹ Menu</button>
+        <span class="page-lbl">Kalkulator</span>
+      </div>
       <div class="calc-screen">
         <div id="calcExpr">0</div>
         <div id="calcRes"></div>
@@ -644,13 +587,13 @@
         <button class="eq" data-act="EQ">=</button>
       </div>
     </div>
-  </div>
 
-  <!-- Notes -->
-  <div class="screen" id="screen-notes">
-    <button class="back-btn" type="button" data-go="screen-home">‹ Menu</button>
-    <div class="title-top">Notes</div>
-    <div class="notes-body">
+    <!-- Notes -->
+    <div class="screen" id="screen-notes">
+      <div class="top-bar">
+        <button class="back-btn" type="button" data-go="screen-home">‹ Menu</button>
+        <button class="sn-new" id="snNew" type="button">+ Baru</button>
+      </div>
       <div class="sn-editor" id="snEditor">
         <input class="sn-title" id="snTitle" type="text" placeholder="Judul" />
         <textarea class="sn-body" id="snBody" placeholder="Isi catatan..."></textarea>
@@ -659,57 +602,59 @@
           <button class="sn-cancel" id="snCancel" type="button">Batal</button>
         </div>
       </div>
-      <div id="snList"></div>
+      <div class="sn-list" id="snList"></div>
     </div>
-    <button class="bottom-fab" id="snNew" type="button">+ Baru</button>
-  </div>
 
-  <!-- Konverter -->
-  <div class="screen" id="screen-conv">
-    <button class="back-btn" type="button" data-go="screen-home">‹ Menu</button>
-    <div class="title-top">Konversi</div>
-    <div class="conv-area">
+    <!-- Konverter -->
+    <div class="screen" id="screen-conv">
+      <div class="top-bar">
+        <button class="back-btn" type="button" data-go="screen-home">‹ Menu</button>
+        <span class="page-lbl">Konverter</span>
+      </div>
       <div class="conv-cats">
-        <button class="conv-cat active" type="button" data-cat="len">Pjg</button>
-        <button class="conv-cat" type="button" data-cat="wt">Brt</button>
+        <button class="conv-cat active" type="button" data-cat="len">Panjang</button>
+        <button class="conv-cat" type="button" data-cat="wt">Berat</button>
         <button class="conv-cat" type="button" data-cat="temp">Suhu</button>
       </div>
-      <input id="convVal" type="number" step="any" placeholder="Angka..." value="1" />
-      <div class="conv-row">
-        <select id="convFrom"></select>
-        <select id="convTo"></select>
+      <div class="conv-box">
+        <input id="convVal" type="number" step="any" placeholder="Masukkan angka..." value="1" />
+        <div class="conv-row">
+          <select id="convFrom"></select>
+          <select id="convTo"></select>
+        </div>
+        <div class="conv-out" id="convOut">100 cm</div>
       </div>
-      <div class="conv-out" id="convOut">100 cm</div>
     </div>
-  </div>
 
-  <!-- Quick Links -->
-  <div class="screen" id="screen-links">
-    <button class="back-btn" type="button" data-go="screen-home">‹ Menu</button>
-    <div class="title-top">Links</div>
-    <div class="links-body">
+    <!-- Quick Links -->
+    <div class="screen" id="screen-links">
+      <div class="top-bar">
+        <button class="back-btn" type="button" data-go="screen-home">‹ Menu</button>
+        <button class="ql-add-btn" id="qlToggle" type="button">+ Tambah</button>
+      </div>
       <div class="ql-form" id="qlForm">
-        <input id="qlName" type="text" placeholder="Nama" />
+        <input id="qlName" type="text" placeholder="Nama (mis. Google)" />
         <input id="qlUrl" type="url" placeholder="https://..." />
         <div class="sn-btns">
           <button class="sn-save" id="qlSave" type="button">Simpan</button>
           <button class="sn-cancel" id="qlCancel" type="button">Batal</button>
         </div>
       </div>
-      <div id="qlList"></div>
+      <div class="ql-list" id="qlList"></div>
     </div>
-    <button class="bottom-fab fab-purple" id="qlToggle" type="button">+ Link</button>
-  </div>
 
-  <!-- Catur vs Bot -->
-  <div class="screen" id="screen-chess">
-    <button class="back-btn" type="button" data-go="screen-home">‹ Menu</button>
-    <div class="title-top">Catur</div>
-    <div id="chessStatus">Giliran: Putih</div>
-    <div class="chess-board" id="chessBoard"></div>
-    <div class="chess-bottom">
-      <button id="chessUndo" type="button">Undo</button>
-      <button class="reset" id="chessReset" type="button">Ulang</button>
+    <!-- Catur vs Bot -->
+    <div class="screen" id="screen-chess">
+      <div class="top-bar">
+        <button class="back-btn" type="button" data-go="screen-home">‹ Menu</button>
+        <span class="page-lbl">Catur</span>
+      </div>
+      <div id="chessStatus">Giliran: Putih</div>
+      <div class="chess-board" id="chessBoard"></div>
+      <div class="chess-ctrl">
+        <button id="chessUndo" type="button">Undo</button>
+        <button class="reset" id="chessReset" type="button">Ulang</button>
+      </div>
     </div>
   </div>
 
@@ -873,7 +818,7 @@
 
     // Konverter
     const convUnits = {
-      len: { units: [{ k: "m", lbl: "m", f: 1 }, { k: "km", lbl: "km", f: 1000 }, { k: "cm", lbl: "cm", f: 0.01 }, { k: "in", lbl: "in", f: 0.0254 }], defFrom: "m", defTo: "cm" },
+      len: { units: [{ k: "m", lbl: "m", f: 1 }, { k: "km", lbl: "km", f: 1000 }, { k: "cm", lbl: "cm", f: 0.01 }, { k: "in", lbl: "inch", f: 0.0254 }], defFrom: "m", defTo: "cm" },
       wt: { units: [{ k: "kg", lbl: "kg", f: 1 }, { k: "g", lbl: "g", f: 0.001 }, { k: "lb", lbl: "lb", f: 0.45359237 }], defFrom: "kg", defTo: "g" },
       temp: { units: [{ k: "C", lbl: "°C" }, { k: "F", lbl: "°F" }, { k: "K", lbl: "K" }], defFrom: "C", defTo: "F" }
     };
@@ -925,7 +870,7 @@
     function saveLinks(arr) { localStorage.setItem(QL_KEY, JSON.stringify(arr)); }
     function renderLinks() {
       const links = getLinks();
-      if (!links.length) { qlList.innerHTML = '<div class="sn-empty">Kosong</div>'; return; }
+      if (!links.length) { qlList.innerHTML = '<div class="sn-empty">Belum ada link</div>'; return; }
       qlList.innerHTML = "";
       links.forEach((item) => {
         const row = document.createElement("div"); row.className = "ql-item";
@@ -946,7 +891,7 @@
     });
     renderLinks();
 
-    // Catur vs Bot
+    // ================= CATUR (FULL LEGAL + BOT MINIMAX) =================
     const SYM = {
       wK: "♔", wQ: "♕", wR: "♖", wB: "♗", wN: "♘", wP: "♙",
       bK: "♚", bQ: "♛", bR: "♜", bB: "♝", bN: "♞", bP: "♟"
@@ -975,6 +920,7 @@
       cHist = []; cSel = null; cLegal = []; cLast = null; cBusy = false; cOver = false;
       renderChess();
     }
+
     function cloneState(s) {
       return {
         board: s.board.map((r) => r.slice()),
@@ -983,16 +929,25 @@
         ep: s.ep ? { ...s.ep } : null
       };
     }
+
     function inBounds(r, c) { return r >= 0 && r < 8 && c >= 0 && c < 8; }
+
     function isAttacked(b, r, c, byColor) {
       const pr = byColor === "w" ? r + 1 : r - 1;
       if (inBounds(pr, c - 1) && b[pr][c - 1] === byColor + "P") return true;
       if (inBounds(pr, c + 1) && b[pr][c + 1] === byColor + "P") return true;
+
       const kn = [[-2,-1],[-2,1],[-1,-2],[-1,2],[1,-2],[1,2],[2,-1],[2,1]];
-      for (const [dr, dc] of kn) if (inBounds(r + dr, c + dc) && b[r + dr][c + dc] === byColor + "N") return true;
-      for (let dr = -1; dr <= 1; dr++) for (let dc = -1; dc <= 1; dc++)
-        if ((dr || dc) && inBounds(r + dr, c + dc) && b[r + dr][c + dc] === byColor + "K") return true;
-      for (const [dr, dc] of [[-1,0],[1,0],[0,-1],[0,1]]) {
+      for (const [dr, dc] of kn) {
+        if (inBounds(r + dr, c + dc) && b[r + dr][c + dc] === byColor + "N") return true;
+      }
+      for (let dr = -1; dr <= 1; dr++) {
+        for (let dc = -1; dc <= 1; dc++) {
+          if ((dr || dc) && inBounds(r + dr, c + dc) && b[r + dr][c + dc] === byColor + "K") return true;
+        }
+      }
+      const orth = [[-1,0],[1,0],[0,-1],[0,1]];
+      for (const [dr, dc] of orth) {
         let nr = r + dr, nc = c + dc;
         while (inBounds(nr, nc)) {
           const p = b[nr][nc];
@@ -1000,7 +955,8 @@
           nr += dr; nc += dc;
         }
       }
-      for (const [dr, dc] of [[-1,-1],[-1,1],[1,-1],[1,1]]) {
+      const diag = [[-1,-1],[-1,1],[1,-1],[1,1]];
+      for (const [dr, dc] of diag) {
         let nr = r + dr, nc = c + dc;
         while (inBounds(nr, nc)) {
           const p = b[nr][nc];
@@ -1010,23 +966,35 @@
       }
       return false;
     }
+
     function findKing(b, color) {
       const k = color + "K";
-      for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) if (b[r][c] === k) return { r, c };
+      for (let r = 0; r < 8; r++)
+        for (let c = 0; c < 8; c++)
+          if (b[r][c] === k) return { r, c };
       return null;
     }
+
     function inCheck(b, color) {
       const kp = findKing(b, color);
-      return kp ? isAttacked(b, kp.r, kp.c, color === "w" ? "b" : "w") : false;
+      if (!kp) return false;
+      return isAttacked(b, kp.r, kp.c, color === "w" ? "b" : "w");
     }
+
     function applyMove(s, m) {
       const ns = cloneState(s);
-      const p = ns.board[m.fr][m.fc], color = p[0], type = p[1];
+      const p = ns.board[m.fr][m.fc];
+      const color = p[0], type = p[1];
       ns.board[m.fr][m.fc] = null;
       if (m.epCapture) ns.board[m.fr][m.tc] = null;
       ns.board[m.tr][m.tc] = m.promo ? color + m.promo : p;
-      if (m.castle === "K") { ns.board[m.fr][5] = ns.board[m.fr][7]; ns.board[m.fr][7] = null; }
-      else if (m.castle === "Q") { ns.board[m.fr][3] = ns.board[m.fr][0]; ns.board[m.fr][0] = null; }
+
+      if (m.castle === "K") {
+        ns.board[m.fr][5] = ns.board[m.fr][7]; ns.board[m.fr][7] = null;
+      } else if (m.castle === "Q") {
+        ns.board[m.fr][3] = ns.board[m.fr][0]; ns.board[m.fr][0] = null;
+      }
+
       if (type === "K") {
         if (color === "w") { ns.castling.wK = false; ns.castling.wQ = false; }
         else { ns.castling.bK = false; ns.castling.bQ = false; }
@@ -1035,32 +1003,44 @@
       if (m.fr === 7 && m.fc === 7 || m.tr === 7 && m.tc === 7) ns.castling.wK = false;
       if (m.fr === 0 && m.fc === 0 || m.tr === 0 && m.tc === 0) ns.castling.bQ = false;
       if (m.fr === 0 && m.fc === 7 || m.tr === 0 && m.tc === 7) ns.castling.bK = false;
+
       ns.ep = (type === "P" && Math.abs(m.tr - m.fr) === 2) ? { r: (m.fr + m.tr) / 2, c: m.fc } : null;
       ns.turn = color === "w" ? "b" : "w";
       return ns;
     }
+
     function pseudoMoves(s, color) {
       const moves = [], b = s.board, opp = color === "w" ? "b" : "w";
       for (let r = 0; r < 8; r++) {
         for (let c = 0; c < 8; c++) {
-          const p = b[r][c]; if (!p || p[0] !== color) continue;
+          const p = b[r][c];
+          if (!p || p[0] !== color) continue;
           const t = p[1];
           if (t === "P") {
-            const dir = color === "w" ? -1 : 1, start = color === "w" ? 6 : 1, promoRow = color === "w" ? 0 : 7;
+            const dir = color === "w" ? -1 : 1;
+            const start = color === "w" ? 6 : 1;
+            const promoRow = color === "w" ? 0 : 7;
             if (inBounds(r + dir, c) && !b[r + dir][c]) {
               moves.push({ fr: r, fc: c, tr: r + dir, tc: c, promo: (r + dir === promoRow) ? "Q" : null });
-              if (r === start && !b[r + 2 * dir][c]) moves.push({ fr: r, fc: c, tr: r + 2 * dir, tc: c });
+              if (r === start && !b[r + 2 * dir][c]) {
+                moves.push({ fr: r, fc: c, tr: r + 2 * dir, tc: c });
+              }
             }
             for (const dc of [-1, 1]) {
               const nr = r + dir, nc = c + dc;
               if (!inBounds(nr, nc)) continue;
-              if (b[nr][nc] && b[nr][nc][0] === opp) moves.push({ fr: r, fc: c, tr: nr, tc: nc, cap: true, promo: (nr === promoRow) ? "Q" : null });
-              else if (s.ep && s.ep.r === nr && s.ep.c === nc) moves.push({ fr: r, fc: c, tr: nr, tc: nc, cap: true, epCapture: true });
+              if (b[nr][nc] && b[nr][nc][0] === opp) {
+                moves.push({ fr: r, fc: c, tr: nr, tc: nc, cap: true, promo: (nr === promoRow) ? "Q" : null });
+              } else if (s.ep && s.ep.r === nr && s.ep.c === nc) {
+                moves.push({ fr: r, fc: c, tr: nr, tc: nc, cap: true, epCapture: true });
+              }
             }
           } else if (t === "N") {
             for (const [dr, dc] of [[-2,-1],[-2,1],[-1,-2],[-1,2],[1,-2],[1,2],[2,-1],[2,1]]) {
               const nr = r + dr, nc = c + dc;
-              if (inBounds(nr, nc) && (!b[nr][nc] || b[nr][nc][0] === opp)) moves.push({ fr: r, fc: c, tr: nr, tc: nc, cap: !!b[nr][nc] });
+              if (inBounds(nr, nc) && (!b[nr][nc] || b[nr][nc][0] === opp)) {
+                moves.push({ fr: r, fc: c, tr: nr, tc: nc, cap: !!b[nr][nc] });
+              }
             }
           } else if (t === "B" || t === "R" || t === "Q") {
             const dirs = [];
@@ -1070,45 +1050,62 @@
               let nr = r + dr, nc = c + dc;
               while (inBounds(nr, nc)) {
                 if (!b[nr][nc]) moves.push({ fr: r, fc: c, tr: nr, tc: nc });
-                else { if (b[nr][nc][0] === opp) moves.push({ fr: r, fc: c, tr: nr, tc: nc, cap: true }); break; }
+                else {
+                  if (b[nr][nc][0] === opp) moves.push({ fr: r, fc: c, tr: nr, tc: nc, cap: true });
+                  break;
+                }
                 nr += dr; nc += dc;
               }
             }
           } else if (t === "K") {
-            for (let dr = -1; dr <= 1; dr++) for (let dc = -1; dc <= 1; dc++) {
-              if (!dr && !dc) continue;
-              const nr = r + dr, nc = c + dc;
-              if (inBounds(nr, nc) && (!b[nr][nc] || b[nr][nc][0] === opp)) moves.push({ fr: r, fc: c, tr: nr, tc: nc, cap: !!b[nr][nc] });
+            for (let dr = -1; dr <= 1; dr++) {
+              for (let dc = -1; dc <= 1; dc++) {
+                if (!dr && !dc) continue;
+                const nr = r + dr, nc = c + dc;
+                if (inBounds(nr, nc) && (!b[nr][nc] || b[nr][nc][0] === opp)) {
+                  moves.push({ fr: r, fc: c, tr: nr, tc: nc, cap: !!b[nr][nc] });
+                }
+              }
             }
             const row = color === "w" ? 7 : 0;
             if (r === row && c === 4 && !isAttacked(b, row, 4, opp)) {
-              if (s.castling[color + "K"] && !b[row][5] && !b[row][6] && !isAttacked(b, row, 5, opp) && !isAttacked(b, row, 6, opp))
+              if (s.castling[color + "K"] && !b[row][5] && !b[row][6] && !isAttacked(b, row, 5, opp) && !isAttacked(b, row, 6, opp)) {
                 moves.push({ fr: row, fc: 4, tr: row, tc: 6, castle: "K" });
-              if (s.castling[color + "Q"] && !b[row][1] && !b[row][2] && !b[row][3] && !isAttacked(b, row, 3, opp) && !isAttacked(b, row, 2, opp))
+              }
+              if (s.castling[color + "Q"] && !b[row][1] && !b[row][2] && !b[row][3] && !isAttacked(b, row, 3, opp) && !isAttacked(b, row, 2, opp)) {
                 moves.push({ fr: row, fc: 4, tr: row, tc: 2, castle: "Q" });
+              }
             }
           }
         }
       }
       return moves;
     }
+
     function legalMoves(s, color) {
       return pseudoMoves(s, color).filter((m) => !inCheck(applyMove(s, m).board, color));
     }
+
     function evalBoard(b) {
       let score = 0;
-      for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) {
-        const p = b[r][c]; if (!p) continue;
-        const centerBonus = (3.5 - Math.abs(r - 3.5)) + (3.5 - Math.abs(c - 3.5));
-        const v = VAL[p[1]] + (p[1] === "P" || p[1] === "N" ? centerBonus * 4 : centerBonus * 1.5);
-        score += p[0] === "b" ? v : -v;
+      for (let r = 0; r < 8; r++) {
+        for (let c = 0; c < 8; c++) {
+          const p = b[r][c]; if (!p) continue;
+          const centerBonus = (3.5 - Math.abs(r - 3.5)) + (3.5 - Math.abs(c - 3.5));
+          const v = VAL[p[1]] + (p[1] === "P" || p[1] === "N" ? centerBonus * 4 : centerBonus * 1.5);
+          score += p[0] === "b" ? v : -v;
+        }
       }
       return score;
     }
+
     function minimax(s, depth, alpha, beta, maximizing) {
       const moves = legalMoves(s, s.turn);
       if (depth === 0 || moves.length === 0) {
-        if (moves.length === 0) return inCheck(s.board, s.turn) ? (s.turn === "b" ? -99999 - depth : 99999 + depth) : 0;
+        if (moves.length === 0) {
+          if (inCheck(s.board, s.turn)) return s.turn === "b" ? -99999 - depth : 99999 + depth;
+          return 0;
+        }
         return evalBoard(s.board);
       }
       moves.sort((a, b) => (b.cap ? 1 : 0) - (a.cap ? 1 : 0));
@@ -1116,18 +1113,23 @@
         let best = -Infinity;
         for (const m of moves) {
           const v = minimax(applyMove(s, m), depth - 1, alpha, beta, false);
-          if (v > best) best = v; if (v > alpha) alpha = v; if (beta <= alpha) break;
+          if (v > best) best = v;
+          if (v > alpha) alpha = v;
+          if (beta <= alpha) break;
         }
         return best;
       } else {
         let best = Infinity;
         for (const m of moves) {
           const v = minimax(applyMove(s, m), depth - 1, alpha, beta, true);
-          if (v < best) best = v; if (v < beta) beta = v; if (beta <= alpha) break;
+          if (v < best) best = v;
+          if (v < beta) beta = v;
+          if (beta <= alpha) break;
         }
         return best;
       }
     }
+
     function botMove() {
       const moves = legalMoves(cState, "b");
       if (!moves.length) { updateChessStatus(); return; }
@@ -1137,21 +1139,26 @@
         if (sc > bestScore) { bestScore = sc; bestMoves = [m]; }
         else if (sc === bestScore) bestMoves.push(m);
       }
-      cState = applyMove(cState, bestMoves[Math.floor(Math.random() * bestMoves.length)]);
-      cLast = bestMoves[0]; cBusy = false;
+      const chosen = bestMoves[Math.floor(Math.random() * bestMoves.length)];
+      cState = applyMove(cState, chosen);
+      cLast = chosen; cBusy = false;
       renderChess();
     }
+
     function updateChessStatus() {
       const moves = legalMoves(cState, cState.turn);
       const chk = inCheck(cState.board, cState.turn);
       if (moves.length === 0) {
         cOver = true;
-        statusEl.textContent = chk ? (cState.turn === "w" ? "Skakmat! Bot Menang" : "Skakmat! Kamu Menang!") : "Remis";
+        if (chk) statusEl.textContent = cState.turn === "w" ? "Skakmat! Bot Menang" : "Skakmat! Kamu Menang!";
+        else statusEl.textContent = "Stalemate (Remis)";
       } else {
         cOver = false;
-        statusEl.textContent = `${cState.turn === "w" ? "Putih" : "Bot..."}${chk ? " (SKAK!)" : ""}`;
+        const turnLbl = cState.turn === "w" ? "Putih" : "Bot...";
+        statusEl.textContent = `Giliran: ${turnLbl}${chk ? " (SKAK!)" : ""}`;
       }
     }
+
     function renderChess() {
       updateChessStatus();
       const chkColor = inCheck(cState.board, cState.turn) ? cState.turn : null;
@@ -1173,6 +1180,7 @@
         }
       }
     }
+
     function onSquareClick(r, c) {
       if (cBusy || cOver || cState.turn !== "w") return;
       const mv = cLegal.find((m) => m.tr === r && m.tc === c);
@@ -1193,6 +1201,7 @@
       }
       renderChess();
     }
+
     document.getElementById("chessUndo").addEventListener("click", () => {
       if (cBusy || !cHist.length) return;
       const prev = cHist.pop();
