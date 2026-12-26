@@ -44,16 +44,16 @@
       display: block;
     }
 
-    /* ================= MENU AWAL RAPI & BESAR ================= */
+    /* ================= MENU AWAL ================= */
     .menu-heading {
       position: absolute;
-      top: 24px;
+      top: 22px;
       left: 50%;
       transform: translateX(-50%);
-      font-size: 15px;
+      font-size: 16px;
       font-weight: 700;
       letter-spacing: 2px;
-      color: #c7cdd8;
+      color: #d1d5db;
     }
 
     .m-btn {
@@ -61,7 +61,7 @@
       border: 1px solid rgba(255, 255, 255, 0.16);
       border-radius: 16px;
       padding: 13px 10px;
-      font-size: 15px;
+      font-size: 15.5px;
       font-weight: 700;
       color: #ffffff;
       background: #1a1d24;
@@ -76,7 +76,6 @@
       background: #282d38;
     }
 
-    /* Pola 2 kolom teratur + jarak antar tombol lega + kanan tengah kosong untuk tombol browser */
     .m-yt {
       top: 60px;
       left: 62px;
@@ -120,30 +119,30 @@
       border-color: rgba(74, 222, 128, 0.45);
     }
 
-    /* ================= ELEMEN BERSAMA (ATAS & BAWAH) ================= */
+    /* ================= ELEMEN BERSAMA ================= */
     .top-status {
       position: absolute;
-      top: 18px;
+      top: 16px;
       left: 50%;
       transform: translateX(-50%);
-      font-size: 14px;
+      font-size: 16px;
       font-weight: 700;
-      color: #f3f4f6;
+      color: #f9fafb;
       text-align: center;
       white-space: nowrap;
       z-index: 10;
     }
     .bottom-menu-btn {
       position: absolute;
-      bottom: 16px;
+      bottom: 14px;
       left: 50%;
       transform: translateX(-50%);
-      border: 1px solid rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.2);
       border-radius: 999px;
       background: #1f222a;
       color: #ffffff;
-      padding: 8px 22px;
-      font-size: 13.5px;
+      padding: 8px 24px;
+      font-size: 15px;
       font-weight: 700;
       cursor: pointer;
       z-index: 10;
@@ -151,12 +150,12 @@
     .icon-btn {
       border: none;
       border-radius: 50%;
-      width: 38px;
-      height: 38px;
+      width: 40px;
+      height: 40px;
       display: flex;
       justify-content: center;
       align-items: center;
-      font-size: 18px;
+      font-size: 20px;
       font-weight: bold;
       color: #fff;
       cursor: pointer;
@@ -165,31 +164,31 @@
     /* ================= YOUTUBE ================= */
     .yt-box {
       position: absolute;
-      top: 112px;
-      left: 44px;
-      width: 242px;
+      top: 108px;
+      left: 42px;
+      width: 244px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 14px;
     }
     .yt-box input {
       width: 100%;
-      padding: 13px 16px;
+      padding: 14px 16px;
       border-radius: 999px;
-      border: 1px solid #404040;
+      border: 1px solid #444;
       background: #1b1d22;
       color: #fff;
-      font-size: 15px;
+      font-size: 16.5px;
       text-align: center;
     }
     .yt-box button {
       width: 100%;
-      padding: 13px;
+      padding: 14px;
       border: none;
       border-radius: 999px;
       background: #e52525;
       color: #fff;
-      font-size: 15px;
+      font-size: 16.5px;
       font-weight: 700;
       cursor: pointer;
     }
@@ -197,20 +196,20 @@
     /* ================= KALKULATOR ================= */
     .calc-display {
       position: absolute;
-      top: 42px;
-      left: 44px;
-      width: 238px;
+      top: 40px;
+      left: 42px;
+      width: 242px;
       background: #000;
-      border: 1px solid #2b2b2b;
+      border: 1px solid #2d2d2d;
       border-radius: 10px;
       padding: 6px 10px;
       text-align: right;
       font-family: monospace;
     }
     #calcExpr {
-      font-size: 16px;
+      font-size: 18px;
       color: #fff;
-      min-height: 22px;
+      min-height: 24px;
       display: flex;
       flex-wrap: wrap;
       justify-content: flex-end;
@@ -223,25 +222,25 @@
       flex-direction: column;
       align-items: center;
       line-height: 1.05;
-      font-size: 12px;
+      font-size: 13px;
       padding: 0 2px;
     }
-    .frac-num { border-bottom: 1px solid #fff; padding-bottom: 1px; min-width: 13px; text-align: center; }
-    .frac-den { padding-top: 1px; min-width: 13px; text-align: center; }
+    .frac-num { border-bottom: 1px solid #fff; padding-bottom: 1px; min-width: 14px; text-align: center; }
+    .frac-den { padding-top: 1px; min-width: 14px; text-align: center; }
     #calcRes {
-      font-size: 15px;
+      font-size: 17px;
       color: #00e676;
       font-weight: bold;
-      min-height: 18px;
+      min-height: 20px;
       margin-top: 2px;
       word-break: break-all;
     }
     .frac-pad {
       display: none;
       position: absolute;
-      top: 102px;
-      left: 44px;
-      width: 238px;
+      top: 104px;
+      left: 42px;
+      width: 242px;
       background: #181818;
       border: 1px solid #444;
       border-radius: 8px;
@@ -255,7 +254,7 @@
       gap: 4px;
       margin-bottom: 5px;
       font-family: monospace;
-      font-size: 12px;
+      font-size: 13px;
     }
     .frac-slot {
       flex: 1;
@@ -263,7 +262,7 @@
       border: 1px solid #383838;
       border-radius: 5px;
       padding: 4px 6px;
-      min-height: 22px;
+      min-height: 24px;
       text-align: center;
       color: #ccc;
       cursor: pointer;
@@ -274,8 +273,8 @@
       flex: 1;
       border: none;
       border-radius: 5px;
-      padding: 4px;
-      font-size: 11px;
+      padding: 5px;
+      font-size: 12px;
       font-weight: bold;
       cursor: pointer;
     }
@@ -284,10 +283,10 @@
     .fp-no { background: #333; color: #fff; }
     .calc-keys {
       position: absolute;
-      top: 102px;
-      left: 44px;
-      width: 238px;
-      height: 210px;
+      top: 104px;
+      left: 42px;
+      width: 242px;
+      height: 206px;
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 4px;
@@ -297,7 +296,7 @@
       border-radius: 8px;
       background: #24262c;
       color: #fff;
-      font-size: 14px;
+      font-size: 15.5px;
       font-weight: 700;
       cursor: pointer;
     }
@@ -306,14 +305,14 @@
     .calc-keys button.clr { background: #a81c1c; }
     .calc-keys button.eq { background: #00c853; color: #000; }
 
-    /* ================= NOTES ================= */
+    /* ================= NOTES (TEKS LEBIH GEDE) ================= */
     .notes-left-icons {
       position: absolute;
-      top: 122px;
-      left: 12px;
+      top: 120px;
+      left: 10px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 14px;
       z-index: 10;
     }
     .icon-save { background: #fbc02d; color: #111; }
@@ -321,44 +320,47 @@
 
     .notes-center {
       position: absolute;
-      top: 44px;
+      top: 42px;
       left: 54px;
       width: 232px;
       height: 256px;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
-      gap: 7px;
+      gap: 8px;
     }
     .sn-editor {
       display: none;
       flex-direction: column;
       gap: 6px;
       background: #17181d;
-      border: 1px solid #363942;
+      border: 1px solid #3a3e48;
       border-radius: 11px;
-      padding: 8px;
+      padding: 8px 10px;
     }
     .sn-editor.open { display: flex; }
     .sn-title {
       width: 100%;
       border: none;
-      border-bottom: 1px solid #383838;
+      border-bottom: 1px solid #3e424c;
       background: transparent;
       color: #fff;
       padding: 5px 2px;
-      font-size: 14px;
+      font-size: 16px;
       font-weight: 700;
+    }
+    .sn-title::placeholder, .sn-body::placeholder {
+      color: #9ca3af;
     }
     .sn-body {
       width: 100%;
-      height: 76px;
+      height: 74px;
       resize: none;
       border: none;
       background: transparent;
-      color: #e5e7eb;
+      color: #f3f4f6;
       padding: 5px 2px;
-      font-size: 13.5px;
+      font-size: 15.5px;
       font-family: inherit;
     }
     .sn-card {
@@ -375,33 +377,34 @@
       gap: 6px;
     }
     .sn-card-t {
-      font-size: 14px;
+      font-size: 16px;
       font-weight: 700;
+      color: #ffffff;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
     .sn-del {
       border: none;
-      background: #6b1d1d;
+      background: #781d1d;
       color: #fff;
       border-radius: 6px;
-      padding: 3px 8px;
-      font-size: 11.5px;
-      font-weight: 600;
+      padding: 4px 10px;
+      font-size: 13px;
+      font-weight: 700;
       cursor: pointer;
     }
     .sn-card-p {
-      font-size: 12.5px;
-      color: #b5bac4;
+      font-size: 14.5px;
+      color: #cbd5e1;
       margin-top: 3px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
     .sn-empty {
-      font-size: 14px;
-      color: #8f95a3;
+      font-size: 15.5px;
+      color: #9ca3af;
       text-align: center;
       padding: 32px 0;
     }
@@ -418,20 +421,20 @@
     .icon-add {
       background: #fbc02d;
       color: #111;
-      width: 36px;
-      height: 36px;
-      font-size: 20px;
+      width: 38px;
+      height: 38px;
+      font-size: 22px;
     }
 
     /* ================= KONVERTER ================= */
     .conv-panel {
       position: absolute;
-      top: 68px;
-      left: 44px;
-      width: 238px;
+      top: 64px;
+      left: 42px;
+      width: 242px;
       display: flex;
       flex-direction: column;
-      gap: 9px;
+      gap: 10px;
     }
     .conv-cats { display: flex; gap: 6px; }
     .conv-cat {
@@ -439,34 +442,34 @@
       border: none;
       border-radius: 999px;
       padding: 8px 4px;
-      font-size: 13px;
+      font-size: 14.5px;
       font-weight: 700;
       background: #22252c;
-      color: #b0b5c0;
+      color: #cbd5e1;
       cursor: pointer;
     }
     .conv-cat.active { background: #00897b; color: #fff; }
     .conv-row { display: flex; gap: 6px; }
     .conv-panel input, .conv-panel select {
-      border: 1px solid #383838;
+      border: 1px solid #3c3f48;
       background: #191b20;
       color: #fff;
       border-radius: 10px;
       padding: 9px;
-      font-size: 14px;
-      font-weight: 600;
+      font-size: 15.5px;
+      font-weight: 700;
     }
     .conv-panel input { width: 100%; text-align: center; }
     .conv-row select { flex: 1; }
     .conv-out {
       background: #000;
-      border: 1px solid #2b2b2b;
+      border: 1px solid #2d2d2d;
       border-radius: 11px;
       padding: 11px;
       text-align: center;
       color: #4db6ac;
       font-family: monospace;
-      font-size: 16px;
+      font-size: 18px;
       font-weight: bold;
       word-break: break-all;
     }
@@ -474,33 +477,33 @@
     /* ================= QUICK LINKS ================= */
     .links-center {
       position: absolute;
-      top: 44px;
+      top: 42px;
       left: 46px;
       width: 236px;
       height: 256px;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
-      gap: 7px;
+      gap: 8px;
     }
     .ql-form {
       display: none;
       flex-direction: column;
       gap: 6px;
       background: #17181d;
-      border: 1px solid #363942;
+      border: 1px solid #3a3e48;
       border-radius: 11px;
       padding: 8px;
     }
     .ql-form.open { display: flex; }
     .ql-form input {
       width: 100%;
-      border: 1px solid #383838;
+      border: 1px solid #3c3f48;
       background: #101114;
       color: #fff;
       border-radius: 8px;
-      padding: 6px 8px;
-      font-size: 13px;
+      padding: 7px 9px;
+      font-size: 15px;
     }
     .ql-btns { display: flex; gap: 6px; }
     .ql-save {
@@ -509,8 +512,8 @@
       background: #7b1fa2;
       color: #fff;
       border-radius: 8px;
-      padding: 6px;
-      font-size: 13px;
+      padding: 7px;
+      font-size: 14.5px;
       font-weight: 700;
       cursor: pointer;
     }
@@ -519,8 +522,8 @@
       background: #333;
       color: #fff;
       border-radius: 8px;
-      padding: 6px 10px;
-      font-size: 13px;
+      padding: 7px 11px;
+      font-size: 14.5px;
       cursor: pointer;
     }
     .ql-item {
@@ -529,13 +532,13 @@
       gap: 6px;
       background: #17181d;
       border-radius: 999px;
-      padding: 7px 10px 7px 14px;
+      padding: 8px 10px 8px 14px;
     }
     .ql-link {
       flex: 1;
-      color: #d8a4f2;
+      color: #e2b5fa;
       text-decoration: none;
-      font-size: 14px;
+      font-size: 15.5px;
       font-weight: 700;
       white-space: nowrap;
       overflow: hidden;
@@ -544,9 +547,9 @@
     .icon-link-add {
       background: #7b1fa2;
       color: #fff;
-      width: 36px;
-      height: 36px;
-      font-size: 20px;
+      width: 38px;
+      height: 38px;
+      font-size: 22px;
     }
 
     /* ================= CATUR ================= */
