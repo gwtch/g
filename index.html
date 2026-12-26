@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
-  <title>Watch All-in-One</title>
+  <title>Watch App</title>
   <style>
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     body {
       margin: 0;
-      padding: 10px 8px;
-      background: #090909;
+      padding: 16px 12px;
+      background: #080808;
       color: #ffffff;
       font-family: sans-serif;
       display: flex;
@@ -19,214 +19,270 @@
     }
     .app {
       width: 100%;
-      max-width: 320px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
+      max-width: 244px;
     }
-    .tabs {
-      display: flex;
-      gap: 3px;
-      background: #181818;
-      padding: 3px;
-      border-radius: 18px;
-    }
-    .tab-btn {
-      flex: 1;
-      border: none;
-      background: transparent;
-      color: #aaa;
-      padding: 6px 3px;
-      border-radius: 15px;
-      font-size: 0.7rem;
-      font-weight: bold;
-      cursor: pointer;
-    }
-    .tab-btn.active {
-      background: #2e2e2e;
-      color: #fff;
-    }
-    .panel {
+    .screen {
       display: none;
-      background: #131313;
-      padding: 10px;
+      background: #121212;
       border-radius: 16px;
+      padding: 10px;
     }
-    .panel.active {
+    .screen.active {
       display: block;
     }
 
-    /* YouTube Search */
-    .yt-form {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      padding: 8px 0;
-    }
-    .yt-form input {
-      width: 100%;
-      padding: 9px 12px;
-      border-radius: 16px;
-      border: 1px solid #333;
-      background: #202020;
-      color: #fff;
+    /* Menu Utama */
+    .home-title {
       text-align: center;
       font-size: 0.85rem;
-    }
-    .yt-form button {
-      width: 100%;
-      padding: 9px;
-      border: none;
-      border-radius: 16px;
-      background: #ff2b2b;
-      color: #fff;
       font-weight: bold;
-      font-size: 0.85rem;
-      cursor: pointer;
+      color: #ddd;
+      margin-bottom: 8px;
     }
-
-    /* Kalkulator Ilmiah */
-    .calc-top {
+    .home-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .menu-card {
+      width: 100%;
+      border: none;
+      border-radius: 12px;
+      padding: 9px 12px;
+      font-size: 0.8rem;
+      font-weight: bold;
+      color: #fff;
+      cursor: pointer;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 4px;
-      font-size: 0.7rem;
-      color: #90caf9;
     }
-    .angle-btn {
-      border: 1px solid #37474f;
-      background: #1e272c;
-      color: #80d8ff;
+    .menu-yt { background: #b71c1c; }
+    .menu-calc { background: #1565c0; }
+    .menu-notes { background: #8d6e00; }
+    .menu-conv { background: #00695c; }
+    .menu-links { background: #4a148c; }
+    .menu-chess { background: #2e7d32; }
+
+    /* Bar Atas Tiap Halaman Fitur */
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+      gap: 6px;
+    }
+    .back-btn {
+      border: none;
+      background: #2a2a2a;
+      color: #fff;
       border-radius: 8px;
-      padding: 2px 7px;
+      padding: 4px 8px;
       font-size: 0.68rem;
       font-weight: bold;
       cursor: pointer;
     }
+    .page-lbl {
+      font-size: 0.74rem;
+      font-weight: bold;
+      color: #ccc;
+    }
+
+    /* YT Search */
+    .yt-form {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 12px 0 6px;
+    }
+    .yt-form input {
+      width: 100%;
+      padding: 10px;
+      border-radius: 12px;
+      border: 1px solid #333;
+      background: #202020;
+      color: #fff;
+      text-align: center;
+      font-size: 0.82rem;
+    }
+    .yt-form button {
+      width: 100%;
+      padding: 10px;
+      border: none;
+      border-radius: 12px;
+      background: #ff2b2b;
+      color: #fff;
+      font-weight: bold;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+
+    /* Kalkulator */
     .calc-screen {
       background: #000;
-      border-radius: 10px;
-      padding: 8px;
+      border-radius: 8px;
+      padding: 7px 8px;
       margin-bottom: 6px;
       text-align: right;
       font-family: monospace;
     }
     #calcExpr {
-      font-size: 1rem;
-      color: #ffffff;
+      font-size: 0.9rem;
+      color: #fff;
       min-height: 22px;
       word-break: break-all;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 3px;
+    }
+    .frac-box {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      line-height: 1.05;
+      font-size: 0.76rem;
+      padding: 0 2px;
+    }
+    .frac-num {
+      border-bottom: 1px solid #fff;
+      padding-bottom: 1px;
+      min-width: 12px;
+      text-align: center;
+    }
+    .frac-den {
+      padding-top: 1px;
+      min-width: 12px;
+      text-align: center;
     }
     #calcRes {
-      font-size: 0.95rem;
+      font-size: 0.9rem;
       color: #00e676;
       font-weight: bold;
-      margin-top: 3px;
       min-height: 18px;
+      margin-top: 2px;
       word-break: break-all;
     }
+    .frac-pad {
+      display: none;
+      background: #191919;
+      border: 1px solid #383838;
+      border-radius: 8px;
+      padding: 5px;
+      margin-bottom: 6px;
+    }
+    .frac-pad.open { display: block; }
+    .frac-slots {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      margin-bottom: 5px;
+      font-family: monospace;
+      font-size: 0.76rem;
+    }
+    .frac-slot {
+      flex: 1;
+      background: #0d0d0d;
+      border: 1px solid #333;
+      border-radius: 6px;
+      padding: 4px 5px;
+      min-height: 22px;
+      text-align: center;
+      color: #ccc;
+      cursor: pointer;
+      word-break: break-all;
+    }
+    .frac-slot.active {
+      border-color: #82b1ff;
+      color: #fff;
+      background: #14202e;
+    }
+    .frac-pad-btns { display: flex; gap: 4px; }
+    .frac-pad-btns button {
+      flex: 1;
+      border: none;
+      border-radius: 6px;
+      padding: 4px;
+      font-size: 0.68rem;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .fp-ok { background: #00c853; color: #000; }
+    .fp-sw { background: #283542; color: #82b1ff; }
+    .fp-no { background: #333; color: #fff; }
     .calc-grid {
       display: grid;
-      grid-template-columns: repeat(5, 1fr);
+      grid-template-columns: repeat(4, 1fr);
       gap: 4px;
     }
     .calc-grid button {
       padding: 8px 2px;
       border: none;
-      border-radius: 8px;
+      border-radius: 7px;
       background: #242424;
       color: #fff;
-      font-size: 0.74rem;
+      font-size: 0.76rem;
       font-weight: bold;
       cursor: pointer;
     }
-    .calc-grid button.fn {
-      background: #1c2833;
-      color: #82b1ff;
-      font-size: 0.68rem;
-    }
-    .calc-grid button.op {
-      background: #2f3b42;
-      color: #80d8ff;
-    }
-    .calc-grid button.clr {
-      background: #9f1d1d;
-      color: #fff;
-    }
-    .calc-grid button.eq {
-      background: #00c853;
-      color: #000;
-    }
+    .calc-grid button.fn { background: #1c2833; color: #82b1ff; }
+    .calc-grid button.op { background: #2f3b42; color: #80d8ff; }
+    .calc-grid button.clr { background: #9f1d1d; }
+    .calc-grid button.eq { background: #00c853; color: #000; }
 
-    /* Notes Ala Samsung Notes */
-    .sn-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 8px;
-    }
-    .sn-title-lbl {
-      font-size: 0.8rem;
-      font-weight: bold;
-      color: #ffd54f;
-    }
-    .sn-new-btn {
+    /* Notes */
+    .sn-new {
       border: none;
       background: #fbc02d;
       color: #111;
-      border-radius: 10px;
+      border-radius: 8px;
       padding: 4px 8px;
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       font-weight: bold;
       cursor: pointer;
     }
     .sn-editor {
       display: none;
       flex-direction: column;
-      gap: 6px;
-      background: #1b1b1b;
-      border: 1px solid #333;
-      border-radius: 12px;
-      padding: 8px;
-      margin-bottom: 8px;
+      gap: 5px;
+      background: #1a1a1a;
+      border-radius: 10px;
+      padding: 7px;
+      margin-bottom: 7px;
     }
-    .sn-editor.open {
-      display: flex;
-    }
-    .sn-note-title {
+    .sn-editor.open { display: flex; }
+    .sn-title {
       width: 100%;
       border: none;
       border-bottom: 1px solid #333;
       background: transparent;
       color: #fff;
       padding: 4px 2px;
-      font-size: 0.82rem;
+      font-size: 0.78rem;
       font-weight: bold;
     }
-    .sn-note-body {
+    .sn-body {
       width: 100%;
-      height: 64px;
+      height: 54px;
       resize: none;
       border: none;
       background: transparent;
       color: #ddd;
       padding: 4px 2px;
-      font-size: 0.78rem;
+      font-size: 0.74rem;
       font-family: sans-serif;
     }
-    .sn-actions {
-      display: flex;
-      gap: 6px;
-    }
+    .sn-btns { display: flex; gap: 4px; }
     .sn-save {
       flex: 1;
       border: none;
       background: #fbc02d;
       color: #111;
-      border-radius: 8px;
-      padding: 6px;
-      font-size: 0.74rem;
+      border-radius: 6px;
+      padding: 5px;
+      font-size: 0.7rem;
       font-weight: bold;
       cursor: pointer;
     }
@@ -234,207 +290,387 @@
       border: none;
       background: #333;
       color: #fff;
-      border-radius: 8px;
-      padding: 6px 10px;
-      font-size: 0.74rem;
+      border-radius: 6px;
+      padding: 5px 8px;
+      font-size: 0.7rem;
       cursor: pointer;
     }
     .sn-list {
-      max-height: 175px;
+      max-height: 135px;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 5px;
     }
     .sn-card {
-      background: #1c1c1c;
+      background: #1b1b1b;
       border-left: 3px solid #fbc02d;
-      border-radius: 10px;
-      padding: 7px 8px;
+      border-radius: 8px;
+      padding: 6px 8px;
       cursor: pointer;
     }
-    .sn-card-top {
+    .sn-card-head {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 6px;
+      gap: 4px;
     }
-    .sn-card-title {
-      font-size: 0.8rem;
+    .sn-card-t {
+      font-size: 0.76rem;
       font-weight: bold;
-      color: #fff;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
-    .sn-card-del {
+    .sn-del {
       border: none;
       background: #5c1a1a;
       color: #fff;
-      border-radius: 6px;
+      border-radius: 5px;
       padding: 2px 6px;
-      font-size: 0.66rem;
+      font-size: 0.64rem;
       cursor: pointer;
-      flex-shrink: 0;
     }
-    .sn-card-preview {
-      font-size: 0.72rem;
-      color: #b0b0b0;
-      margin-top: 3px;
+    .sn-card-p {
+      font-size: 0.7rem;
+      color: #aaa;
+      margin-top: 2px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
-    .sn-card-date {
-      font-size: 0.64rem;
-      color: #777;
-      margin-top: 3px;
-    }
-    .note-empty {
-      font-size: 0.74rem;
+    .sn-empty {
+      font-size: 0.72rem;
       color: #888;
       text-align: center;
       padding: 12px 0;
     }
 
-    /* Stopwatch */
-    .sw-time {
-      font-size: 1.7rem;
-      font-family: monospace;
-      text-align: center;
-      margin: 14px 0;
-    }
-    .sw-btns {
-      display: flex;
-      gap: 6px;
-    }
-    .sw-btns button {
+    /* Konverter */
+    .conv-cats { display: flex; gap: 4px; margin-bottom: 7px; }
+    .conv-cat {
       flex: 1;
-      padding: 9px;
       border: none;
-      border-radius: 14px;
+      border-radius: 8px;
+      padding: 5px 2px;
+      font-size: 0.68rem;
       font-weight: bold;
-      font-size: 0.8rem;
+      background: #222;
+      color: #aaa;
       cursor: pointer;
     }
-    #swStart { background: #1f6feb; color: #fff; }
-    #swReset { background: #333; color: #fff; }
+    .conv-cat.active { background: #00897b; color: #fff; }
+    .conv-box { display: flex; flex-direction: column; gap: 6px; }
+    .conv-row { display: flex; gap: 5px; }
+    .conv-box input, .conv-box select {
+      border: 1px solid #333;
+      background: #1d1d1d;
+      color: #fff;
+      border-radius: 8px;
+      padding: 7px;
+      font-size: 0.78rem;
+    }
+    .conv-box input { width: 100%; }
+    .conv-row select { flex: 1; }
+    .conv-out {
+      background: #000;
+      border-radius: 8px;
+      padding: 8px;
+      text-align: center;
+      color: #4db6ac;
+      font-family: monospace;
+      font-size: 0.92rem;
+      font-weight: bold;
+      word-break: break-all;
+    }
+
+    /* Quick Links */
+    .ql-add-btn {
+      border: none;
+      background: #7b1fa2;
+      color: #fff;
+      border-radius: 8px;
+      padding: 4px 8px;
+      font-size: 0.7rem;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .ql-form {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      background: #1a1a1a;
+      border-radius: 10px;
+      padding: 7px;
+      margin-bottom: 7px;
+    }
+    .ql-form.open { display: flex; }
+    .ql-form input {
+      width: 100%;
+      border: 1px solid #333;
+      background: #121212;
+      color: #fff;
+      border-radius: 6px;
+      padding: 5px 6px;
+      font-size: 0.74rem;
+    }
+    .ql-list {
+      max-height: 140px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .ql-item {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      background: #1c1c1c;
+      border-radius: 9px;
+      padding: 6px 8px;
+    }
+    .ql-link {
+      flex: 1;
+      color: #ce93d8;
+      text-decoration: none;
+      font-size: 0.76rem;
+      font-weight: bold;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Catur */
+    #chessStatus {
+      font-size: 0.68rem;
+      text-align: center;
+      color: #a5d6a7;
+      margin-bottom: 5px;
+      font-weight: bold;
+      min-height: 15px;
+    }
+    .chess-board {
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      width: 224px;
+      height: 224px;
+      margin: 0 auto;
+      border: 1px solid #444;
+      border-radius: 4px;
+      overflow: hidden;
+      user-select: none;
+    }
+    .sq {
+      width: 28px;
+      height: 28px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 19px;
+      line-height: 1;
+      cursor: pointer;
+      position: relative;
+    }
+    .sq.light { background: #d7ccc8; color: #111; }
+    .sq.dark { background: #6d4c41; color: #111; }
+    .sq.selected { background: #fbc02d !important; }
+    .sq.last { box-shadow: inset 0 0 0 2px #4fc3f7; }
+    .sq.incheck { background: #e53935 !important; }
+    .sq.hint::after {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: rgba(0, 200, 83, 0.8);
+      position: absolute;
+    }
+    .sq.cap::after {
+      content: "";
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 82, 82, 0.9);
+      position: absolute;
+    }
+    .chess-ctrl {
+      display: flex;
+      gap: 5px;
+      margin-top: 6px;
+    }
+    .chess-ctrl button {
+      flex: 1;
+      border: none;
+      border-radius: 8px;
+      padding: 5px;
+      font-size: 0.68rem;
+      font-weight: bold;
+      background: #2b2b2b;
+      color: #fff;
+      cursor: pointer;
+    }
+    .chess-ctrl button.reset { background: #2e7d32; }
   </style>
 </head>
 <body>
   <div class="app">
-    <div class="tabs">
-      <button class="tab-btn active" data-tab="yt">YT</button>
-      <button class="tab-btn" data-tab="calc">Hitung</button>
-      <button class="tab-btn" data-tab="notes">Notes</button>
-      <button class="tab-btn" data-tab="sw">Timer</button>
+    <!-- Halaman Menu Awal -->
+    <div class="screen active" id="screen-home">
+      <div class="home-title">Menu</div>
+      <div class="home-grid">
+        <button class="menu-card menu-yt" type="button" data-go="screen-yt"><span>YouTube</span><span>›</span></button>
+        <button class="menu-card menu-calc" type="button" data-go="screen-calc"><span>Kalkulator</span><span>›</span></button>
+        <button class="menu-card menu-notes" type="button" data-go="screen-notes"><span>Notes</span><span>›</span></button>
+        <button class="menu-card menu-conv" type="button" data-go="screen-conv"><span>Konverter</span><span>›</span></button>
+        <button class="menu-card menu-links" type="button" data-go="screen-links"><span>Quick Links</span><span>›</span></button>
+        <button class="menu-card menu-chess" type="button" data-go="screen-chess"><span>Catur (vs Bot)</span><span>›</span></button>
+      </div>
     </div>
 
-    <!-- Tab 1: YouTube Search -->
-    <div class="panel active" id="yt">
+    <!-- YT Search -->
+    <div class="screen" id="screen-yt">
+      <div class="top-bar">
+        <button class="back-btn" type="button" data-go="screen-home">‹ Menu</button>
+        <span class="page-lbl">YouTube</span>
+      </div>
       <form class="yt-form" id="ytForm">
-        <input id="ytQuery" type="search" placeholder="Cari di YouTube..." required />
-        <button type="submit">Buka Pencarian</button>
+        <input id="ytQuery" type="search" placeholder="Cari YouTube..." required />
+        <button type="submit">Cari</button>
       </form>
     </div>
 
-    <!-- Tab 2: Kalkulator Ilmiah -->
-    <div class="panel" id="calc">
-      <div class="calc-top">
-        <span>Ilmiah</span>
-        <button class="angle-btn" id="angleBtn" type="button">DEG</button>
+    <!-- Kalkulator -->
+    <div class="screen" id="screen-calc">
+      <div class="top-bar">
+        <button class="back-btn" type="button" data-go="screen-home">‹ Menu</button>
+        <span class="page-lbl">Kalkulator</span>
       </div>
       <div class="calc-screen">
         <div id="calcExpr">0</div>
         <div id="calcRes"></div>
       </div>
+      <div class="frac-pad" id="fracPad">
+        <div class="frac-slots">
+          <div class="frac-slot active" id="slotNum" data-slot="num">Atas</div>
+          <span>/</span>
+          <div class="frac-slot" id="slotDen" data-slot="den">Bawah</div>
+        </div>
+        <div class="frac-pad-btns">
+          <button class="fp-sw" id="fpSwitch" type="button">Atas/Bwh</button>
+          <button class="fp-ok" id="fpOk" type="button">OK</button>
+          <button class="fp-no" id="fpNo" type="button">Batal</button>
+        </div>
+      </div>
       <div class="calc-grid">
         <button class="clr" data-act="C">C</button>
         <button class="op" data-act="DEL">⌫</button>
+        <button class="fn" data-act="FRAC">x/y</button>
+        <button class="fn" data-fn="√(">√</button>
+        <button class="fn" data-val="^">x^y</button>
         <button class="op" data-val="(">(</button>
         <button class="op" data-val=")">)</button>
-        <button class="fn" data-act="INV">1/x</button>
-
-        <button class="fn" data-fn="sin(">sin</button>
-        <button class="fn" data-fn="cos(">cos</button>
-        <button class="fn" data-fn="tan(">tan</button>
-        <button class="fn" data-fn="log(">log</button>
-        <button class="fn" data-fn="ln(">ln</button>
-
-        <button class="fn" data-fn="√(">√</button>
-        <button class="fn" data-fn="∛(">∛</button>
-        <button class="fn" data-act="SQR">x²</button>
-        <button class="op" data-val="^">x^y</button>
-        <button class="op" data-val="%">%</button>
-
+        <button class="op" data-val="/">÷</button>
         <button data-val="7">7</button>
         <button data-val="8">8</button>
         <button data-val="9">9</button>
-        <button class="op" data-val="/">÷</button>
-        <button class="fn" data-val="π">π</button>
-
+        <button class="op" data-val="*">×</button>
         <button data-val="4">4</button>
         <button data-val="5">5</button>
         <button data-val="6">6</button>
-        <button class="op" data-val="*">×</button>
-        <button class="fn" data-val="e">e</button>
-
+        <button class="op" data-val="-">−</button>
         <button data-val="1">1</button>
         <button data-val="2">2</button>
         <button data-val="3">3</button>
-        <button class="op" data-val="-">−</button>
-        <button class="op" data-act="NEG">±</button>
-
-        <button data-val="0">0</button>
-        <button data-val=".">.</button>
         <button class="op" data-val="+">+</button>
-        <button class="eq" style="grid-column: span 2;" data-act="EQ">=</button>
+        <button class="fn" data-val="π">π</button>
+        <button data-val="0">0</button>
+        <button class="fn" data-val="%">%</button>
+        <button class="eq" data-act="EQ">=</button>
       </div>
     </div>
 
-    <!-- Tab 3: Notes Ala Samsung Notes -->
-    <div class="panel" id="notes">
-      <div class="sn-header">
-        <span class="sn-title-lbl">Samsung Notes</span>
-        <button class="sn-new-btn" id="snNewBtn" type="button">+ Baru</button>
+    <!-- Notes -->
+    <div class="screen" id="screen-notes">
+      <div class="top-bar">
+        <button class="back-btn" type="button" data-go="screen-home">‹ Menu</button>
+        <button class="sn-new" id="snNew" type="button">+ Baru</button>
       </div>
-
       <div class="sn-editor" id="snEditor">
-        <input class="sn-note-title" id="snTitle" type="text" placeholder="Judul" />
-        <textarea class="sn-note-body" id="snBody" placeholder="Tulis catatan..."></textarea>
-        <div class="sn-actions">
-          <button class="sn-save" id="snSaveBtn" type="button">Simpan</button>
-          <button class="sn-cancel" id="snCancelBtn" type="button">Batal</button>
+        <input class="sn-title" id="snTitle" type="text" placeholder="Judul" />
+        <textarea class="sn-body" id="snBody" placeholder="Isi catatan..."></textarea>
+        <div class="sn-btns">
+          <button class="sn-save" id="snSave" type="button">Simpan</button>
+          <button class="sn-cancel" id="snCancel" type="button">Batal</button>
         </div>
       </div>
-
       <div class="sn-list" id="snList"></div>
     </div>
 
-    <!-- Tab 4: Stopwatch -->
-    <div class="panel" id="sw">
-      <div class="sw-time" id="swTime">00:00.0</div>
-      <div class="sw-btns">
-        <button id="swStart" type="button">Mulai</button>
-        <button id="swReset" type="button">Reset</button>
+    <!-- Konverter -->
+    <div class="screen" id="screen-conv">
+      <div class="top-bar">
+        <button class="back-btn" type="button" data-go="screen-home">‹ Menu</button>
+        <span class="page-lbl">Konverter</span>
+      </div>
+      <div class="conv-cats">
+        <button class="conv-cat active" type="button" data-cat="len">Panjang</button>
+        <button class="conv-cat" type="button" data-cat="wt">Berat</button>
+        <button class="conv-cat" type="button" data-cat="temp">Suhu</button>
+      </div>
+      <div class="conv-box">
+        <input id="convVal" type="number" step="any" placeholder="Masukkan angka..." value="1" />
+        <div class="conv-row">
+          <select id="convFrom"></select>
+          <select id="convTo"></select>
+        </div>
+        <div class="conv-out" id="convOut">100 cm</div>
+      </div>
+    </div>
+
+    <!-- Quick Links -->
+    <div class="screen" id="screen-links">
+      <div class="top-bar">
+        <button class="back-btn" type="button" data-go="screen-home">‹ Menu</button>
+        <button class="ql-add-btn" id="qlToggle" type="button">+ Tambah</button>
+      </div>
+      <div class="ql-form" id="qlForm">
+        <input id="qlName" type="text" placeholder="Nama (mis. Google)" />
+        <input id="qlUrl" type="url" placeholder="https://..." />
+        <div class="sn-btns">
+          <button class="sn-save" id="qlSave" type="button">Simpan</button>
+          <button class="sn-cancel" id="qlCancel" type="button">Batal</button>
+        </div>
+      </div>
+      <div class="ql-list" id="qlList"></div>
+    </div>
+
+    <!-- Catur vs Bot -->
+    <div class="screen" id="screen-chess">
+      <div class="top-bar">
+        <button class="back-btn" type="button" data-go="screen-home">‹ Menu</button>
+        <span class="page-lbl">Catur</span>
+      </div>
+      <div id="chessStatus">Giliran: Putih</div>
+      <div class="chess-board" id="chessBoard"></div>
+      <div class="chess-ctrl">
+        <button id="chessUndo" type="button">Undo</button>
+        <button class="reset" id="chessReset" type="button">Ulang</button>
       </div>
     </div>
   </div>
 
   <script>
-    // Navigasi Tab
-    const tabBtns = document.querySelectorAll(".tab-btn");
-    const panels = document.querySelectorAll(".panel");
-    tabBtns.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        tabBtns.forEach((b) => b.classList.remove("active"));
-        panels.forEach((p) => p.classList.remove("active"));
-        btn.classList.add("active");
-        document.getElementById(btn.dataset.tab).classList.add("active");
-      });
+    // Navigasi
+    const screens = document.querySelectorAll(".screen");
+    function goScreen(id) {
+      screens.forEach((s) => s.classList.remove("active"));
+      const target = document.getElementById(id);
+      if (target) target.classList.add("active");
+    }
+    document.querySelectorAll("[data-go]").forEach((el) => {
+      el.addEventListener("click", () => goScreen(el.dataset.go));
     });
 
-    // YouTube Search
+    // YT Search
     document.getElementById("ytForm").addEventListener("submit", (e) => {
       e.preventDefault();
       const q = document.getElementById("ytQuery").value.trim();
@@ -442,276 +678,538 @@
       window.location.href = "https://www.youtube.com/results?search_query=" + encodeURIComponent(q);
     });
 
-    // Kalkulator Ilmiah (Hasil baru muncul saat '=' ditekan)
+    // Kalkulator
     const exprEl = document.getElementById("calcExpr");
     const resEl = document.getElementById("calcRes");
-    const angleBtn = document.getElementById("angleBtn");
-    let expr = "";
-    let isDeg = true;
+    const fracPad = document.getElementById("fracPad");
+    const slotNum = document.getElementById("slotNum");
+    const slotDen = document.getElementById("slotDen");
+    let tokens = [], fracActive = false, activeSlot = "num", draftNum = "", draftDen = "";
 
-    angleBtn.addEventListener("click", () => {
-      isDeg = !isDeg;
-      angleBtn.textContent = isDeg ? "DEG" : "RAD";
+    function syncFracSlots() {
+      slotNum.textContent = draftNum || "Atas";
+      slotDen.textContent = draftDen || "Bawah";
+      slotNum.classList.toggle("active", activeSlot === "num");
+      slotDen.classList.toggle("active", activeSlot === "den");
+    }
+    function openFracPad() {
+      fracActive = true; activeSlot = "num"; draftNum = ""; draftDen = "";
+      fracPad.classList.add("open"); syncFracSlots();
+    }
+    function closeFracPad() {
+      fracActive = false; draftNum = ""; draftDen = "";
+      fracPad.classList.remove("open");
+    }
+    slotNum.addEventListener("click", () => { activeSlot = "num"; syncFracSlots(); });
+    slotDen.addEventListener("click", () => { activeSlot = "den"; syncFracSlots(); });
+    document.getElementById("fpSwitch").addEventListener("click", () => {
+      activeSlot = activeSlot === "num" ? "den" : "num"; syncFracSlots();
     });
-
-    function toAngle(x) {
-      return isDeg ? (x * Math.PI) / 180 : x;
-    }
-
-    function showExprOnly() {
-      exprEl.textContent = expr || "0";
-      resEl.textContent = "";
-    }
-
-    function evaluateScientific(raw) {
-      if (!raw || !raw.trim()) return 0;
-
-      let jsExpr = raw
-        .replace(/π/g, `(${Math.PI})`)
-        .replace(/\be\b/g, `(${Math.E})`)
-        .replace(/(\d+(?:\.\d+)?)%/g, "($1/100)")
-        .replace(/\^/g, "**")
-        .replace(/√\(/g, "Math.sqrt(")
-        .replace(/∛\(/g, "Math.cbrt(")
-        .replace(/log\(/g, "Math.log10(")
-        .replace(/ln\(/g, "Math.log(")
-        .replace(/sin\(/g, "Math.sin(__ANG__(")
-        .replace(/cos\(/g, "Math.cos(__ANG__(")
-        .replace(/tan\(/g, "Math.tan(__ANG__(");
-
-      jsExpr = jsExpr.replace(/__ANG__\(([^()]+)\)/g, (_, inner) => `__ANG__(${inner}))`);
-
-      const sanitized = jsExpr.replace(/__ANG__/g, "");
-      if (!/^[0-9+\-*/().\sMathsqrtcbrtlog10sincotanE,PI_ANG]+$/.test(sanitized)) {
-        throw new Error("Ekspresi tidak valid");
-      }
-
-      const fn = new Function("__ANG__", `"use strict"; return (${jsExpr});`);
-      const out = fn(toAngle);
-      if (typeof out !== "number" || !Number.isFinite(out)) {
-        throw new Error("Hasil tidak terhingga");
-      }
-      return Math.round(out * 1e10) / 1e10;
-    }
-
-    document.querySelector(".calc-grid").addEventListener("click", (e) => {
-      const btn = e.target.closest("button");
-      if (!btn) return;
-
-      const val = btn.dataset.val;
-      const fn = btn.dataset.fn;
-      const act = btn.dataset.act;
-
-      if (val !== undefined) {
-        expr += val;
-        showExprOnly();
-        return;
-      }
-
-      if (fn !== undefined) {
-        expr += fn;
-        showExprOnly();
-        return;
-      }
-
-      if (act === "C") {
-        expr = "";
-        showExprOnly();
-      } else if (act === "DEL") {
-        expr = expr.slice(0, -1);
-        showExprOnly();
-      } else if (act === "SQR") {
-        const base = expr ? `(${expr})` : "0";
-        expr = `${base}^2`;
-        showExprOnly();
-      } else if (act === "INV") {
-        const base = expr ? `(${expr})` : "1";
-        expr = `1/(${base})`;
-        showExprOnly();
-      } else if (act === "NEG") {
-        if (!expr) {
-          expr = "-";
-        } else if (expr.startsWith("-")) {
-          expr = expr.slice(1);
+    document.getElementById("fpNo").addEventListener("click", closeFracPad);
+    document.getElementById("fpOk").addEventListener("click", () => {
+      if (!draftNum || !draftDen) return;
+      tokens.push({ type: "frac", num: draftNum, den: draftDen });
+      closeFracPad(); renderExprTokens();
+    });
+    function renderExprTokens() {
+      resEl.textContent = ""; exprEl.innerHTML = "";
+      if (!tokens.length) { exprEl.textContent = "0"; return; }
+      tokens.forEach((t) => {
+        if (typeof t === "string") {
+          const sp = document.createElement("span"); sp.textContent = t; exprEl.appendChild(sp);
         } else {
-          expr = `-(${expr})`;
+          const box = document.createElement("span"); box.className = "frac-box";
+          const n = document.createElement("span"); n.className = "frac-num"; n.textContent = t.num;
+          const d = document.createElement("span"); d.className = "frac-den"; d.textContent = t.den;
+          box.appendChild(n); box.appendChild(d); exprEl.appendChild(box);
         }
-        showExprOnly();
-      } else if (act === "EQ") {
-        try {
-          const result = evaluateScientific(expr || "0");
-          resEl.textContent = "= " + result;
-        } catch {
-          resEl.textContent = "= Error";
-        }
-      }
-    });
-
-    // Notes Ala Samsung Notes (localStorage)
-    const NOTE_KEY = "watch_samsung_notes_v1";
-    const snNewBtn = document.getElementById("snNewBtn");
-    const snEditor = document.getElementById("snEditor");
-    const snTitle = document.getElementById("snTitle");
-    const snBody = document.getElementById("snBody");
-    const snSaveBtn = document.getElementById("snSaveBtn");
-    const snCancelBtn = document.getElementById("snCancelBtn");
-    const snList = document.getElementById("snList");
-    let editingId = null;
-
-    function loadNotes() {
-      try {
-        return JSON.parse(localStorage.getItem(NOTE_KEY) || "[]");
-      } catch {
-        return [];
-      }
-    }
-
-    function saveNotes(list) {
-      localStorage.setItem(NOTE_KEY, JSON.stringify(list));
-    }
-
-    function formatDate(ts) {
-      const d = new Date(ts);
-      const dd = String(d.getDate()).padStart(2, "0");
-      const mm = String(d.getMonth() + 1).padStart(2, "0");
-      const hh = String(d.getHours()).padStart(2, "0");
-      const min = String(d.getMinutes()).padStart(2, "0");
-      return `${dd}/${mm} ${hh}:${min}`;
-    }
-
-    function openEditor(note = null) {
-      editingId = note ? note.id : null;
-      snTitle.value = note ? note.title : "";
-      snBody.value = note ? note.body : "";
-      snEditor.classList.add("open");
-      snTitle.focus();
-    }
-
-    function closeEditor() {
-      editingId = null;
-      snTitle.value = "";
-      snBody.value = "";
-      snEditor.classList.remove("open");
-    }
-
-    function renderNotes() {
-      const notes = loadNotes();
-      if (!notes.length) {
-        snList.innerHTML = '<div class="note-empty">Belum ada catatan. Tekan + Baru.</div>';
-        return;
-      }
-
-      snList.innerHTML = "";
-      notes.forEach((item) => {
-        const card = document.createElement("div");
-        card.className = "sn-card";
-        card.addEventListener("click", () => openEditor(item));
-
-        const top = document.createElement("div");
-        top.className = "sn-card-top";
-
-        const titleEl = document.createElement("div");
-        titleEl.className = "sn-card-title";
-        titleEl.textContent = item.title || "Tanpa judul";
-
-        const delBtn = document.createElement("button");
-        delBtn.className = "sn-card-del";
-        delBtn.type = "button";
-        delBtn.textContent = "Hapus";
-        delBtn.addEventListener("click", (ev) => {
-          ev.stopPropagation();
-          const next = loadNotes().filter((n) => n.id !== item.id);
-          saveNotes(next);
-          if (editingId === item.id) closeEditor();
-          renderNotes();
-        });
-
-        top.appendChild(titleEl);
-        top.appendChild(delBtn);
-
-        const preview = document.createElement("div");
-        preview.className = "sn-card-preview";
-        preview.textContent = item.body || "Tidak ada isi";
-
-        const dateEl = document.createElement("div");
-        dateEl.className = "sn-card-date";
-        dateEl.textContent = formatDate(item.updatedAt || Date.now());
-
-        card.appendChild(top);
-        card.appendChild(preview);
-        card.appendChild(dateEl);
-        snList.appendChild(card);
       });
     }
-
-    snNewBtn.addEventListener("click", () => openEditor(null));
-    snCancelBtn.addEventListener("click", closeEditor);
-
-    snSaveBtn.addEventListener("click", () => {
-      const title = snTitle.value.trim();
-      const body = snBody.value.trim();
-      if (!title && !body) return;
-
-      const notes = loadNotes();
-      if (editingId) {
-        const updated = notes.map((n) =>
-          n.id === editingId ? { ...n, title, body, updatedAt: Date.now() } : n
-        );
-        saveNotes(updated);
-      } else {
-        const newNote = {
-          id: "n_" + Date.now(),
-          title: title || body.split("\n")[0].slice(0, 24),
-          body,
-          updatedAt: Date.now()
-        };
-        saveNotes([newNote, ...notes]);
+    function balanceParens(str) {
+      const o = (str.match(/\(/g) || []).length, c = (str.match(/\)/g) || []).length;
+      return o > c ? str + ")".repeat(o - c) : str;
+    }
+    function expandImplicit(str) {
+      return str
+        .replace(/([0-9)π%])(√\()/g, "$1*$2")
+        .replace(/([0-9)π%])(π)/g, "$1*$2")
+        .replace(/([0-9)π%])(\()/g, "$1*$2")
+        .replace(/(\))([0-9(√π])/g, "$1*$2");
+    }
+    function calcFromTokens() {
+      if (!tokens.length) return 0;
+      const joined = tokens.map((t) => typeof t === "string" ? t : `((${balanceParens(expandImplicit(t.num))})/(${balanceParens(expandImplicit(t.den))}))`).join("");
+      const jsExpr = balanceParens(expandImplicit(joined))
+        .replace(/π/g, `(${Math.PI})`)
+        .replace(/(\d+(?:\.\d+)?)%/g, "($1/100)")
+        .replace(/\^/g, "**")
+        .replace(/√\(/g, "Math.sqrt(");
+      if (!/^[0-9+\-*/().\sMathsqrtPI]+$/.test(jsExpr)) throw new Error("Invalid");
+      const out = Function('"use strict"; return (' + jsExpr + ')')();
+      if (typeof out !== "number" || !Number.isFinite(out)) throw new Error("Inf");
+      return Math.round(out * 1e10) / 1e10;
+    }
+    document.querySelector(".calc-grid").addEventListener("click", (e) => {
+      const btn = e.target.closest("button"); if (!btn) return;
+      const val = btn.dataset.val, fn = btn.dataset.fn, act = btn.dataset.act;
+      if (fracActive) {
+        if (val !== undefined) { activeSlot === "num" ? draftNum += val : draftDen += val; syncFracSlots(); }
+        else if (fn !== undefined) { activeSlot === "num" ? draftNum += fn : draftDen += fn; syncFracSlots(); }
+        else if (act === "DEL") { activeSlot === "num" ? draftNum = draftNum.slice(0, -1) : draftDen = draftDen.slice(0, -1); syncFracSlots(); }
+        else if (act === "C") { activeSlot === "num" ? draftNum = "" : draftDen = ""; syncFracSlots(); }
+        else if (act === "EQ" && draftNum && draftDen) {
+          tokens.push({ type: "frac", num: draftNum, den: draftDen }); closeFracPad(); renderExprTokens();
+          try { resEl.textContent = "= " + calcFromTokens(); } catch { resEl.textContent = "= Error"; }
+        }
+        return;
       }
-
-      closeEditor();
-      renderNotes();
+      if (val !== undefined) { tokens.push(val); renderExprTokens(); }
+      else if (fn !== undefined) { tokens.push(fn); renderExprTokens(); }
+      else if (act === "FRAC") openFracPad();
+      else if (act === "C") { tokens = []; renderExprTokens(); }
+      else if (act === "DEL") { tokens.pop(); renderExprTokens(); }
+      else if (act === "EQ") { try { resEl.textContent = "= " + calcFromTokens(); } catch { resEl.textContent = "= Error"; } }
     });
 
-    renderNotes();
+    // Notes
+    const KEY = "watch_notes_compact_v1";
+    const snNew = document.getElementById("snNew"), snEditor = document.getElementById("snEditor");
+    const snTitle = document.getElementById("snTitle"), snBody = document.getElementById("snBody");
+    const snList = document.getElementById("snList");
+    let editId = null;
+    function getNotes() { try { return JSON.parse(localStorage.getItem(KEY) || "[]"); } catch { return []; } }
+    function setNotes(arr) { localStorage.setItem(KEY, JSON.stringify(arr)); }
+    function openEdit(item = null) {
+      editId = item ? item.id : null;
+      snTitle.value = item ? item.title : ""; snBody.value = item ? item.body : "";
+      snEditor.classList.add("open");
+    }
+    function closeEdit() { editId = null; snTitle.value = ""; snBody.value = ""; snEditor.classList.remove("open"); }
+    function renderList() {
+      const notes = getNotes();
+      if (!notes.length) { snList.innerHTML = '<div class="sn-empty">Kosong</div>'; return; }
+      snList.innerHTML = "";
+      notes.forEach((n) => {
+        const card = document.createElement("div"); card.className = "sn-card";
+        card.addEventListener("click", () => openEdit(n));
+        const head = document.createElement("div"); head.className = "sn-card-head";
+        const t = document.createElement("div"); t.className = "sn-card-t"; t.textContent = n.title || "Catatan";
+        const del = document.createElement("button"); del.className = "sn-del"; del.type = "button"; del.textContent = "Hapus";
+        del.addEventListener("click", (ev) => {
+          ev.stopPropagation(); setNotes(getNotes().filter((x) => x.id !== n.id));
+          if (editId === n.id) closeEdit(); renderList();
+        });
+        head.appendChild(t); head.appendChild(del);
+        const p = document.createElement("div"); p.className = "sn-card-p"; p.textContent = n.body || "";
+        card.appendChild(head); card.appendChild(p); snList.appendChild(card);
+      });
+    }
+    snNew.addEventListener("click", () => openEdit(null));
+    document.getElementById("snCancel").addEventListener("click", closeEdit);
+    document.getElementById("snSave").addEventListener("click", () => {
+      const title = snTitle.value.trim(), body = snBody.value.trim();
+      if (!title && !body) return;
+      const notes = getNotes();
+      if (editId) setNotes(notes.map((x) => (x.id === editId ? { ...x, title, body } : x)));
+      else setNotes([{ id: "n" + Date.now(), title: title || body.slice(0, 18), body }, ...notes]);
+      closeEdit(); renderList();
+    });
+    renderList();
 
-    // Stopwatch
-    let swTimer = null;
-    let swStartAt = 0;
-    let swElapsed = 0;
-    const swTimeEl = document.getElementById("swTime");
-    const swStartBtn = document.getElementById("swStart");
+    // Konverter
+    const convUnits = {
+      len: { units: [{ k: "m", lbl: "m", f: 1 }, { k: "km", lbl: "km", f: 1000 }, { k: "cm", lbl: "cm", f: 0.01 }, { k: "in", lbl: "inch", f: 0.0254 }], defFrom: "m", defTo: "cm" },
+      wt: { units: [{ k: "kg", lbl: "kg", f: 1 }, { k: "g", lbl: "g", f: 0.001 }, { k: "lb", lbl: "lb", f: 0.45359237 }], defFrom: "kg", defTo: "g" },
+      temp: { units: [{ k: "C", lbl: "°C" }, { k: "F", lbl: "°F" }, { k: "K", lbl: "K" }], defFrom: "C", defTo: "F" }
+    };
+    let convCat = "len";
+    const convVal = document.getElementById("convVal"), convFrom = document.getElementById("convFrom");
+    const convTo = document.getElementById("convTo"), convOut = document.getElementById("convOut");
+    function fillConvOptions() {
+      const cfg = convUnits[convCat]; convFrom.innerHTML = ""; convTo.innerHTML = "";
+      cfg.units.forEach((u) => {
+        convFrom.add(new Option(u.lbl, u.k));
+        convTo.add(new Option(u.lbl, u.k));
+      });
+      convFrom.value = cfg.defFrom; convTo.value = cfg.defTo; runConvert();
+    }
+    function runConvert() {
+      const num = parseFloat(convVal.value);
+      if (Number.isNaN(num)) { convOut.textContent = "-"; return; }
+      const from = convFrom.value, to = convTo.value; let res = 0;
+      if (convCat === "temp") {
+        let c = from === "F" ? (num - 32) * (5 / 9) : from === "K" ? num - 273.15 : num;
+        res = to === "F" ? c * (9 / 5) + 32 : to === "K" ? c + 273.15 : c;
+      } else {
+        const list = convUnits[convCat].units;
+        res = (num * list.find((u) => u.k === from).f) / list.find((u) => u.k === to).f;
+      }
+      const lbl = convUnits[convCat].units.find((u) => u.k === to).lbl;
+      convOut.textContent = `${Math.round(res * 10000) / 10000} ${lbl}`;
+    }
+    document.querySelectorAll(".conv-cat").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".conv-cat").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active"); convCat = btn.dataset.cat; fillConvOptions();
+      });
+    });
+    convVal.addEventListener("input", runConvert);
+    convFrom.addEventListener("change", runConvert);
+    convTo.addEventListener("change", runConvert);
+    fillConvOptions();
 
-    function renderSw(ms) {
-      const totalDeci = Math.floor(ms / 100);
-      const deci = totalDeci % 10;
-      const totalSec = Math.floor(totalDeci / 10);
-      const sec = totalSec % 60;
-      const min = Math.floor(totalSec / 60);
-      swTimeEl.textContent =
-        String(min).padStart(2, "0") + ":" +
-        String(sec).padStart(2, "0") + "." + deci;
+    // Quick Links
+    const QL_KEY = "watch_quick_links_v1";
+    const defaultLinks = [
+      { id: "l1", name: "Google", url: "https://www.google.com" },
+      { id: "l2", name: "Wikipedia", url: "https://id.wikipedia.org" }
+    ];
+    const qlForm = document.getElementById("qlForm"), qlName = document.getElementById("qlName");
+    const qlUrl = document.getElementById("qlUrl"), qlList = document.getElementById("qlList");
+    function getLinks() { try { const r = localStorage.getItem(QL_KEY); return r ? JSON.parse(r) : defaultLinks; } catch { return defaultLinks; } }
+    function saveLinks(arr) { localStorage.setItem(QL_KEY, JSON.stringify(arr)); }
+    function renderLinks() {
+      const links = getLinks();
+      if (!links.length) { qlList.innerHTML = '<div class="sn-empty">Belum ada link</div>'; return; }
+      qlList.innerHTML = "";
+      links.forEach((item) => {
+        const row = document.createElement("div"); row.className = "ql-item";
+        const a = document.createElement("a"); a.className = "ql-link"; a.href = item.url; a.textContent = item.name;
+        const del = document.createElement("button"); del.className = "sn-del"; del.type = "button"; del.textContent = "Hapus";
+        del.addEventListener("click", () => { saveLinks(getLinks().filter((x) => x.id !== item.id)); renderLinks(); });
+        row.appendChild(a); row.appendChild(del); qlList.appendChild(row);
+      });
+    }
+    document.getElementById("qlToggle").addEventListener("click", () => qlForm.classList.toggle("open"));
+    document.getElementById("qlCancel").addEventListener("click", () => { qlForm.classList.remove("open"); qlName.value = ""; qlUrl.value = ""; });
+    document.getElementById("qlSave").addEventListener("click", () => {
+      const name = qlName.value.trim(); let url = qlUrl.value.trim();
+      if (!name || !url) return;
+      if (!/^https?:\/\//i.test(url)) url = "https://" + url;
+      saveLinks([{ id: "l" + Date.now(), name, url }, ...getLinks()]);
+      qlForm.classList.remove("open"); qlName.value = ""; qlUrl.value = ""; renderLinks();
+    });
+    renderLinks();
+
+    // ================= CATUR (FULL LEGAL + BOT MINIMAX) =================
+    const SYM = {
+      wK: "♔", wQ: "♕", wR: "♖", wB: "♗", wN: "♘", wP: "♙",
+      bK: "♚", bQ: "♛", bR: "♜", bB: "♝", bN: "♞", bP: "♟"
+    };
+    const VAL = { P: 100, N: 320, B: 330, R: 500, Q: 900, K: 20000 };
+    const boardEl = document.getElementById("chessBoard");
+    const statusEl = document.getElementById("chessStatus");
+    let cState = null, cHist = [], cSel = null, cLegal = [], cLast = null, cBusy = false, cOver = false;
+
+    function initChess() {
+      cState = {
+        board: [
+          ["bR","bN","bB","bQ","bK","bB","bN","bR"],
+          ["bP","bP","bP","bP","bP","bP","bP","bP"],
+          [null,null,null,null,null,null,null,null],
+          [null,null,null,null,null,null,null,null],
+          [null,null,null,null,null,null,null,null],
+          [null,null,null,null,null,null,null,null],
+          ["wP","wP","wP","wP","wP","wP","wP","wP"],
+          ["wR","wN","wB","wQ","wK","wB","wN","wR"]
+        ],
+        turn: "w",
+        castling: { wK: true, wQ: true, bK: true, bQ: true },
+        ep: null
+      };
+      cHist = []; cSel = null; cLegal = []; cLast = null; cBusy = false; cOver = false;
+      renderChess();
     }
 
-    swStartBtn.addEventListener("click", () => {
-      if (swTimer) {
-        clearInterval(swTimer);
-        swTimer = null;
-        swElapsed += Date.now() - swStartAt;
-        swStartBtn.textContent = "Lanjut";
-      } else {
-        swStartAt = Date.now();
-        swTimer = setInterval(() => renderSw(swElapsed + (Date.now() - swStartAt)), 100);
-        swStartBtn.textContent = "Jeda";
-      }
-    });
+    function cloneState(s) {
+      return {
+        board: s.board.map((r) => r.slice()),
+        turn: s.turn,
+        castling: { ...s.castling },
+        ep: s.ep ? { ...s.ep } : null
+      };
+    }
 
-    document.getElementById("swReset").addEventListener("click", () => {
-      clearInterval(swTimer);
-      swTimer = null;
-      swElapsed = 0;
-      swStartBtn.textContent = "Mulai";
-      renderSw(0);
+    function inBounds(r, c) { return r >= 0 && r < 8 && c >= 0 && c < 8; }
+
+    function isAttacked(b, r, c, byColor) {
+      const pr = byColor === "w" ? r + 1 : r - 1;
+      if (inBounds(pr, c - 1) && b[pr][c - 1] === byColor + "P") return true;
+      if (inBounds(pr, c + 1) && b[pr][c + 1] === byColor + "P") return true;
+
+      const kn = [[-2,-1],[-2,1],[-1,-2],[-1,2],[1,-2],[1,2],[2,-1],[2,1]];
+      for (const [dr, dc] of kn) {
+        if (inBounds(r + dr, c + dc) && b[r + dr][c + dc] === byColor + "N") return true;
+      }
+      for (let dr = -1; dr <= 1; dr++) {
+        for (let dc = -1; dc <= 1; dc++) {
+          if ((dr || dc) && inBounds(r + dr, c + dc) && b[r + dr][c + dc] === byColor + "K") return true;
+        }
+      }
+      const orth = [[-1,0],[1,0],[0,-1],[0,1]];
+      for (const [dr, dc] of orth) {
+        let nr = r + dr, nc = c + dc;
+        while (inBounds(nr, nc)) {
+          const p = b[nr][nc];
+          if (p) { if (p === byColor + "R" || p === byColor + "Q") return true; break; }
+          nr += dr; nc += dc;
+        }
+      }
+      const diag = [[-1,-1],[-1,1],[1,-1],[1,1]];
+      for (const [dr, dc] of diag) {
+        let nr = r + dr, nc = c + dc;
+        while (inBounds(nr, nc)) {
+          const p = b[nr][nc];
+          if (p) { if (p === byColor + "B" || p === byColor + "Q") return true; break; }
+          nr += dr; nc += dc;
+        }
+      }
+      return false;
+    }
+
+    function findKing(b, color) {
+      const k = color + "K";
+      for (let r = 0; r < 8; r++)
+        for (let c = 0; c < 8; c++)
+          if (b[r][c] === k) return { r, c };
+      return null;
+    }
+
+    function inCheck(b, color) {
+      const kp = findKing(b, color);
+      if (!kp) return false;
+      return isAttacked(b, kp.r, kp.c, color === "w" ? "b" : "w");
+    }
+
+    function applyMove(s, m) {
+      const ns = cloneState(s);
+      const p = ns.board[m.fr][m.fc];
+      const color = p[0], type = p[1];
+      ns.board[m.fr][m.fc] = null;
+      if (m.epCapture) ns.board[m.fr][m.tc] = null;
+      ns.board[m.tr][m.tc] = m.promo ? color + m.promo : p;
+
+      if (m.castle === "K") {
+        ns.board[m.fr][5] = ns.board[m.fr][7]; ns.board[m.fr][7] = null;
+      } else if (m.castle === "Q") {
+        ns.board[m.fr][3] = ns.board[m.fr][0]; ns.board[m.fr][0] = null;
+      }
+
+      if (type === "K") {
+        if (color === "w") { ns.castling.wK = false; ns.castling.wQ = false; }
+        else { ns.castling.bK = false; ns.castling.bQ = false; }
+      }
+      if (m.fr === 7 && m.fc === 0 || m.tr === 7 && m.tc === 0) ns.castling.wQ = false;
+      if (m.fr === 7 && m.fc === 7 || m.tr === 7 && m.tc === 7) ns.castling.wK = false;
+      if (m.fr === 0 && m.fc === 0 || m.tr === 0 && m.tc === 0) ns.castling.bQ = false;
+      if (m.fr === 0 && m.fc === 7 || m.tr === 0 && m.tc === 7) ns.castling.bK = false;
+
+      ns.ep = (type === "P" && Math.abs(m.tr - m.fr) === 2) ? { r: (m.fr + m.tr) / 2, c: m.fc } : null;
+      ns.turn = color === "w" ? "b" : "w";
+      return ns;
+    }
+
+    function pseudoMoves(s, color) {
+      const moves = [], b = s.board, opp = color === "w" ? "b" : "w";
+      for (let r = 0; r < 8; r++) {
+        for (let c = 0; c < 8; c++) {
+          const p = b[r][c];
+          if (!p || p[0] !== color) continue;
+          const t = p[1];
+          if (t === "P") {
+            const dir = color === "w" ? -1 : 1;
+            const start = color === "w" ? 6 : 1;
+            const promoRow = color === "w" ? 0 : 7;
+            if (inBounds(r + dir, c) && !b[r + dir][c]) {
+              moves.push({ fr: r, fc: c, tr: r + dir, tc: c, promo: (r + dir === promoRow) ? "Q" : null });
+              if (r === start && !b[r + 2 * dir][c]) {
+                moves.push({ fr: r, fc: c, tr: r + 2 * dir, tc: c });
+              }
+            }
+            for (const dc of [-1, 1]) {
+              const nr = r + dir, nc = c + dc;
+              if (!inBounds(nr, nc)) continue;
+              if (b[nr][nc] && b[nr][nc][0] === opp) {
+                moves.push({ fr: r, fc: c, tr: nr, tc: nc, cap: true, promo: (nr === promoRow) ? "Q" : null });
+              } else if (s.ep && s.ep.r === nr && s.ep.c === nc) {
+                moves.push({ fr: r, fc: c, tr: nr, tc: nc, cap: true, epCapture: true });
+              }
+            }
+          } else if (t === "N") {
+            for (const [dr, dc] of [[-2,-1],[-2,1],[-1,-2],[-1,2],[1,-2],[1,2],[2,-1],[2,1]]) {
+              const nr = r + dr, nc = c + dc;
+              if (inBounds(nr, nc) && (!b[nr][nc] || b[nr][nc][0] === opp)) {
+                moves.push({ fr: r, fc: c, tr: nr, tc: nc, cap: !!b[nr][nc] });
+              }
+            }
+          } else if (t === "B" || t === "R" || t === "Q") {
+            const dirs = [];
+            if (t === "B" || t === "Q") dirs.push([-1,-1],[-1,1],[1,-1],[1,1]);
+            if (t === "R" || t === "Q") dirs.push([-1,0],[1,0],[0,-1],[0,1]);
+            for (const [dr, dc] of dirs) {
+              let nr = r + dr, nc = c + dc;
+              while (inBounds(nr, nc)) {
+                if (!b[nr][nc]) moves.push({ fr: r, fc: c, tr: nr, tc: nc });
+                else {
+                  if (b[nr][nc][0] === opp) moves.push({ fr: r, fc: c, tr: nr, tc: nc, cap: true });
+                  break;
+                }
+                nr += dr; nc += dc;
+              }
+            }
+          } else if (t === "K") {
+            for (let dr = -1; dr <= 1; dr++) {
+              for (let dc = -1; dc <= 1; dc++) {
+                if (!dr && !dc) continue;
+                const nr = r + dr, nc = c + dc;
+                if (inBounds(nr, nc) && (!b[nr][nc] || b[nr][nc][0] === opp)) {
+                  moves.push({ fr: r, fc: c, tr: nr, tc: nc, cap: !!b[nr][nc] });
+                }
+              }
+            }
+            const row = color === "w" ? 7 : 0;
+            if (r === row && c === 4 && !isAttacked(b, row, 4, opp)) {
+              if (s.castling[color + "K"] && !b[row][5] && !b[row][6] && !isAttacked(b, row, 5, opp) && !isAttacked(b, row, 6, opp)) {
+                moves.push({ fr: row, fc: 4, tr: row, tc: 6, castle: "K" });
+              }
+              if (s.castling[color + "Q"] && !b[row][1] && !b[row][2] && !b[row][3] && !isAttacked(b, row, 3, opp) && !isAttacked(b, row, 2, opp)) {
+                moves.push({ fr: row, fc: 4, tr: row, tc: 2, castle: "Q" });
+              }
+            }
+          }
+        }
+      }
+      return moves;
+    }
+
+    function legalMoves(s, color) {
+      return pseudoMoves(s, color).filter((m) => !inCheck(applyMove(s, m).board, color));
+    }
+
+    function evalBoard(b) {
+      let score = 0;
+      for (let r = 0; r < 8; r++) {
+        for (let c = 0; c < 8; c++) {
+          const p = b[r][c]; if (!p) continue;
+          const centerBonus = (3.5 - Math.abs(r - 3.5)) + (3.5 - Math.abs(c - 3.5));
+          const v = VAL[p[1]] + (p[1] === "P" || p[1] === "N" ? centerBonus * 4 : centerBonus * 1.5);
+          score += p[0] === "b" ? v : -v;
+        }
+      }
+      return score;
+    }
+
+    function minimax(s, depth, alpha, beta, maximizing) {
+      const moves = legalMoves(s, s.turn);
+      if (depth === 0 || moves.length === 0) {
+        if (moves.length === 0) {
+          if (inCheck(s.board, s.turn)) return s.turn === "b" ? -99999 - depth : 99999 + depth;
+          return 0;
+        }
+        return evalBoard(s.board);
+      }
+      moves.sort((a, b) => (b.cap ? 1 : 0) - (a.cap ? 1 : 0));
+      if (maximizing) {
+        let best = -Infinity;
+        for (const m of moves) {
+          const v = minimax(applyMove(s, m), depth - 1, alpha, beta, false);
+          if (v > best) best = v;
+          if (v > alpha) alpha = v;
+          if (beta <= alpha) break;
+        }
+        return best;
+      } else {
+        let best = Infinity;
+        for (const m of moves) {
+          const v = minimax(applyMove(s, m), depth - 1, alpha, beta, true);
+          if (v < best) best = v;
+          if (v < beta) beta = v;
+          if (beta <= alpha) break;
+        }
+        return best;
+      }
+    }
+
+    function botMove() {
+      const moves = legalMoves(cState, "b");
+      if (!moves.length) { updateChessStatus(); return; }
+      let bestScore = -Infinity, bestMoves = [];
+      for (const m of moves) {
+        const sc = minimax(applyMove(cState, m), 1, -Infinity, Infinity, false);
+        if (sc > bestScore) { bestScore = sc; bestMoves = [m]; }
+        else if (sc === bestScore) bestMoves.push(m);
+      }
+      const chosen = bestMoves[Math.floor(Math.random() * bestMoves.length)];
+      cState = applyMove(cState, chosen);
+      cLast = chosen; cBusy = false;
+      renderChess();
+    }
+
+    function updateChessStatus() {
+      const moves = legalMoves(cState, cState.turn);
+      const chk = inCheck(cState.board, cState.turn);
+      if (moves.length === 0) {
+        cOver = true;
+        if (chk) statusEl.textContent = cState.turn === "w" ? "Skakmat! Bot Menang" : "Skakmat! Kamu Menang!";
+        else statusEl.textContent = "Stalemate (Remis)";
+      } else {
+        cOver = false;
+        const turnLbl = cState.turn === "w" ? "Putih" : "Bot...";
+        statusEl.textContent = `Giliran: ${turnLbl}${chk ? " (SKAK!)" : ""}`;
+      }
+    }
+
+    function renderChess() {
+      updateChessStatus();
+      const chkColor = inCheck(cState.board, cState.turn) ? cState.turn : null;
+      const kp = chkColor ? findKing(cState.board, chkColor) : null;
+      boardEl.innerHTML = "";
+      for (let r = 0; r < 8; r++) {
+        for (let c = 0; c < 8; c++) {
+          const sq = document.createElement("div");
+          sq.className = "sq " + ((r + c) % 2 === 0 ? "light" : "dark");
+          if (cSel && cSel.r === r && cSel.c === c) sq.classList.add("selected");
+          if (cLast && ((cLast.fr === r && cLast.fc === c) || (cLast.tr === r && cLast.tc === c))) sq.classList.add("last");
+          if (kp && kp.r === r && kp.c === c) sq.classList.add("incheck");
+          const mv = cLegal.find((m) => m.tr === r && m.tc === c);
+          if (mv) sq.classList.add(mv.cap ? "cap" : "hint");
+          const p = cState.board[r][c];
+          if (p) sq.textContent = SYM[p];
+          sq.addEventListener("click", () => onSquareClick(r, c));
+          boardEl.appendChild(sq);
+        }
+      }
+    }
+
+    function onSquareClick(r, c) {
+      if (cBusy || cOver || cState.turn !== "w") return;
+      const mv = cLegal.find((m) => m.tr === r && m.tc === c);
+      if (mv) {
+        cHist.push({ state: cloneState(cState), last: cLast ? { ...cLast } : null });
+        cState = applyMove(cState, mv);
+        cLast = mv; cSel = null; cLegal = []; cBusy = true;
+        renderChess();
+        if (!cOver) setTimeout(botMove, 220);
+        return;
+      }
+      const p = cState.board[r][c];
+      if (p && p[0] === "w") {
+        cSel = { r, c };
+        cLegal = legalMoves(cState, "w").filter((m) => m.fr === r && m.fc === c);
+      } else {
+        cSel = null; cLegal = [];
+      }
+      renderChess();
+    }
+
+    document.getElementById("chessUndo").addEventListener("click", () => {
+      if (cBusy || !cHist.length) return;
+      const prev = cHist.pop();
+      cState = prev.state; cLast = prev.last; cSel = null; cLegal = []; cOver = false;
+      renderChess();
     });
+    document.getElementById("chessReset").addEventListener("click", initChess);
+    initChess();
   </script>
 </body>
 </html>
