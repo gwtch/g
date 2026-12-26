@@ -156,6 +156,10 @@
       color: #60a5fa;
       z-index: 12;
       pointer-events: none;
+      transition: opacity 0.15s ease;
+    }
+    .menu-heading.hidden-scrolled {
+      opacity: 0;
     }
 
     .watch-scroll {
@@ -166,7 +170,7 @@
       overflow-x: hidden;
       scrollbar-width: none;
       -ms-overflow-style: none;
-      padding: 120px 60px 120px 52px; /* kanan disisakan aman untuk menu browser */
+      padding: 122px 60px 122px 52px; /* kanan disisakan aman untuk menu browser */
       scroll-behavior: smooth;
     }
     .watch-scroll::-webkit-scrollbar {
@@ -176,14 +180,16 @@
     .watch-list {
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 18px;
     }
 
     .w-item {
+      position: relative;
+      z-index: 1;
       width: 100%;
       border: 1px solid rgba(255, 255, 255, 0.12);
       border-radius: 999px;
-      background: rgba(34, 37, 45, 0.78);
+      background: rgba(34, 37, 45, 0.82);
       color: #c2c8d4;
       padding: 11px 14px;
       display: flex;
@@ -237,12 +243,14 @@
       width: 100%;
     }
 
-    /* Fokus tengah jauh lebih besar & menonjol */
+    /* Fokus tengah di atas kartu lain agar tidak tertutupi */
     .w-item.is-center {
-      background: rgba(240, 230, 238, 0.98);
+      z-index: 7;
+      background: rgba(240, 230, 238, 0.99);
       color: #0f1116;
-      border-color: rgba(255, 255, 255, 0.85);
+      border-color: rgba(255, 255, 255, 0.9);
       padding: 15px 18px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.55);
     }
     .w-item.is-center .w-title {
       font-size: calc(18.5px * var(--ui-scale));
@@ -452,7 +460,7 @@
     .calc-keys button.clr { background: #a81c1c; }
     .calc-keys button.eq { background: #00c853; color: #000; }
 
-    /* ================= NOTES (ISI & TOMBOL BESAR) ================= */
+    /* ================= NOTES ================= */
     .notes-left-icons {
       position: absolute;
       top: 124px;
@@ -778,7 +786,7 @@
 
     <!-- MENU UTAMA SCROLL ALA GALAXY WATCH -->
     <div class="screen active" id="screen-home">
-      <div class="menu-heading">Menu Utama</div>
+      <div class="menu-heading" id="menuHeading">Menu Utama</div>
       <div class="watch-scroll" id="watchScroll">
         <div class="watch-list">
           <button class="w-item" type="button" data-go="screen-yt">
@@ -1008,12 +1016,18 @@
       el.addEventListener("click", () => goScreen(el.dataset.go));
     });
 
-    // Efek Scroll ala Galaxy Watch: item di tengah membesar lebih kuat
+    // Efek Scroll ala Galaxy Watch + Sembunyikan "Menu Utama" saat di-scroll ke bawah
     const watchScroll = document.getElementById("watchScroll");
+    const menuHeading = document.getElementById("menuHeading");
     const watchItems = Array.from(document.querySelectorAll(".w-item"));
 
     function updateWatchFocus() {
       if (!watchScroll || !watchItems.length) return;
+
+      if (menuHeading) {
+        menuHeading.classList.toggle("hidden-scrolled", watchScroll.scrollTop > 6);
+      }
+
       const boxRect = watchScroll.getBoundingClientRect();
       const midY = boxRect.top + boxRect.height / 2;
 
@@ -1028,9 +1042,10 @@
           minDist = dist;
           closest = item;
         }
-        const norm = Math.min(dist / 115, 1);
-        const scale = 1.18 - norm * 0.28;
+        const norm = Math.min(dist / 120, 1);
+        const scale = 1.14 - norm * 0.24;
         const opacity = 1 - norm * 0.45;
+        item.style.zIndex = "1";
         item.style.transform = `scale(${scale.toFixed(3)})`;
         item.style.opacity = opacity.toFixed(3);
         item.classList.remove("is-center");
@@ -1038,7 +1053,8 @@
 
       if (closest) {
         closest.classList.add("is-center");
-        closest.style.transform = "scale(1.22)";
+        closest.style.zIndex = "7";
+        closest.style.transform = "scale(1.18)";
         closest.style.opacity = "1";
       }
     }
@@ -1046,7 +1062,7 @@
     watchScroll.addEventListener("scroll", updateWatchFocus, { passive: true });
     window.addEventListener("resize", updateWatchFocus);
     setTimeout(() => {
-      watchScroll.scrollTop = 26;
+      watchScroll.scrollTop = 0;
       updateWatchFocus();
     }, 30);
 
